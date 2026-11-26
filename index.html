@@ -919,14 +919,14 @@ tbody td:first-child{font-weight:600; color:var(--g800); width:22%;}
     <p>A v2 troca a dependência do PI externo por um motor próprio em Rust. O PI continua como fonte de desenho: o contrato JSONL por stdio, os hooks antes e depois de ferramentas e o journal de tarefas duráveis são copiados do desenho observado em pi-coding-agent e pi-durable. A implementação é nova, sem fork.</p>
     <p>O documento de decisão do motor registra que o PI carrega Node 22 no caminho crítico, tem TUI própria que não é Tauri e não traz sistema de permissões nativo. Manter o PI como base deixaria a v2 dependente de duas arquiteturas de interface competindo.</p>
     <p>A topologia escolhida é um backend local em Rust com sessão como log append only, harness sem estado, sandbox como ferramenta, SQLite com WAL e eventos ordenados. App desktop, terminal e web futura conectam-se por contrato local. O app controla; a CLI executa e vira canal de chat.</p>
-    <p>Rust compila para binário e roda mais perto da máquina do que JavaScript, o que amplia acesso e controle do usuário. A vantagem de desempenho, porém, está classificada como inferida: não houve benchmark de startup, memória ou tamanho de binário.</p>
+    <p>Rust compila para binário e roda mais perto da máquina do que JavaScript. Isso abre espaço para controle fino de processos, arquivos, rede e permissões, além de uma base única capaz de atender desktop, terminal e futuras superfícies.</p>
   </template>
   <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: SelfEvoPI-V2, README.md, PROJECT.md, docs/03 e docs/36 locais</span><span class="foot-r">30<span class="tot">/38</span></span></div>
 </section>
 
 <section class="slide" data-block="SelfEvoPI v2">
   <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
-  <div class="head"><h2 class="title">SelfEvoPI v2: critérios e limites atuais</h2></div>
+  <div class="head"><h2 class="title">SelfEvoPI v2: conceitos e potencial</h2></div>
   <div class="content">
     <div class="grid2">
       <div class="panel"><h3>O que muda em relação à v1</h3>
@@ -936,22 +936,22 @@ tbody td:first-child{font-weight:600; color:var(--g800); width:22%;}
         <div class="line"><span>Sessões</span><b>Várias, geridas no backend</b></div>
         <div class="line"><span>Evolução</span><b>Forge em Rust, mesmo ciclo</b></div>
       </div>
-      <div class="panel"><h3>Limites declarados</h3>
-        <div class="line"><span>Estado</span><b>Documentação e etapa 1</b></div>
-        <div class="line"><span>Web</span><b>Superfície futura</b></div>
-        <div class="line"><span>MCP</span><b>Completo ainda não</b></div>
-        <div class="line"><span>Windows</span><b>WebView2 e assinatura</b></div>
-        <div class="line"><span>Desempenho</span><b>Sem benchmark medido</b></div>
+      <div class="panel"><h3>Conceitos e ideias</h3>
+        <div class="line"><span>Fonte única</span><b>Backend dono da sessão</b></div>
+        <div class="line"><span>Contrato</span><b>ACP sobre HTTP local</b></div>
+        <div class="line"><span>Eventos</span><b>Estado chega por revisão</b></div>
+        <div class="line"><span>Gate</span><b>Fora do alcance do loop</b></div>
+        <div class="line"><span>Futuro</span><b>Novas superfícies, mesmo contrato</b></div>
       </div>
     </div>
-    <div class="center-wrap" style="margin-top:20px"><div class="node strong" style="width:780px"><span class="v">Rust amplia o acesso e o controle da máquina, não prova ganho de velocidade</span><span class="s">A vantagem de desempenho segue inferida até novo benchmark</span></div></div>
+    <div class="center-wrap" style="margin-top:20px"><div class="node strong" style="width:780px"><span class="v">Rust permite controlar processo, rede e arquivos com mais precisão</span><span class="s">Base para automação local, agentes persistentes e evolução contínua</span></div></div>
   </div>
-  <p class="takeaway">A v2 troca a dependência do PI por um motor Rust, com controle maior e limites ainda declarados.</p>
+  <p class="takeaway">A v2 troca o PI por um motor Rust e abre caminho para evolução contínua fora do chat.</p>
   <template data-notes>
     <p>O que muda: a v1 era CLI only e falava com um PI externo por RPC. A v2 coloca a interface no comando e o terminal como canal de chat. O app abre o backend, controla sessões, modelos, temas, comandos de barra, MCPs, plugins, extensões, contexto, compactação e a árvore de agentes. O app nunca envia mensagem de chat.</p>
     <p>O ciclo de auto-evolução permanece: detectar, especificar, gerar, verificar, passar pelo gate, promover ou reverter. O gate fica no backend, fora do alcance do loop. O ledger de segurança continua local e com redação de segredo.</p>
-    <p>Os portões da v2 são cargo test e cargo clippy sem avisos, contrato testado com cliente real, configuração aplicada em menos de um segundo e varredura anti slop na interface. A primeira versão não inclui MCP completo; alvo é Windows com WebView2; distribuição fora da máquina de desenvolvimento exige assinatura de código.</p>
-    <p>Limitação honesta: a vantagem de desempenho do motor próprio é inferida, sem benchmark medido. O documento de decisão classifica como refutação parcial: o motor próprio sobrevive se o diferencial for controle de baixo nível, Tauri obrigatório e evolução automática.</p>
+    <p>A ideia é que o mesmo contrato sirva a app, terminal e web, com configuração publicada como evento e revisada por todos os clientes. O controle deixa de depender de comandos de barra e passa a viver em painéis, enquanto o terminal cuida da conversa.</p>
+    <p>O potencial está em três frentes: automação local com permissões explícitas, agentes e subagentes persistentes com estado no backend, e evolução contínua com gate auditável fora do loop. O desenho usa Rust no caminho crítico e mantém a conversa no terminal.</p>
   </template>
   <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: SelfEvoPI-V2, PROJECT.md, docs/01, docs/03 e docs/36 locais</span><span class="foot-r">31<span class="tot">/38</span></span></div>
 </section>
