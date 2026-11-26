@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Harness, Automações e Orquestração · VIII SIEPEX 2026</title>
+<title>Harness, Agentes e IA · Revisão v2 · VIII SIEPEX 2026</title>
 <meta name="author" content="Kelvin Rebelo de Oliveira; Luiz Guimarães Silva; Carlos Augusto dos Santos Barbosa">
 <style>
 :root{
   --g900:#1B4332; --g800:#22543B; --g700:#2D6A4F; --g600:#37855F; --g500:#40916C;
   --g300:#95D5B2; --g200:#B7E4C7; --g100:#D8F3DC; --g50:#F1F8F4;
-  --ink:#1F2933; --muted:#5B6B72; --line:#D7E7DD; --orange:#E46C0A;
+  --ink:#1F2933; --muted:#5B6B72; --line:#D7E7DD; --amber:#9A5B12;
   --serif:"Times New Roman", Times, "Liberation Serif", Georgia, serif;
   --sans:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
 }
@@ -18,1096 +18,1087 @@ html,body{height:100%;}
 body{background:#0e1512; font-family:var(--serif); color:var(--ink); overflow:hidden;}
 #stage{position:fixed; top:50%; left:50%; width:1280px; height:720px; transform-origin:center center;}
 .slide{position:absolute; inset:0; width:1280px; height:720px; background:#fff;
-  padding:34px 60px 0 60px; display:none; flex-direction:column; overflow:hidden;}
-.slide.active{display:flex;}
-.slide::after{content:""; position:absolute; top:0; right:0; width:330px; height:6px;
-  background:linear-gradient(90deg,var(--g200),var(--g500));}
+  padding:26px 60px 0 60px; display:flex; flex-direction:column; overflow:hidden;
+  opacity:0; visibility:hidden; transform:translateY(10px) scale(.997);
+  transition:opacity .34s ease, transform .34s ease, visibility .34s;}
+.slide.active{opacity:1; visibility:visible; transform:none; z-index:2;}
+.slide::after{content:""; position:absolute; top:0; right:0; width:240px; height:5px; background:var(--g600);}
 
-.top{display:flex; align-items:center; justify-content:space-between; height:64px;}
-.logo{display:block;}
-.logo-ifpa{height:58px; width:auto;}
-.logo-siepex{height:60px; width:60px; object-fit:contain;}
+.top{display:flex; align-items:center; justify-content:space-between; height:52px; flex:0 0 auto;}
+.logo-ifpa{height:44px; width:auto;}
+.logo-siepex{height:46px; width:46px; object-fit:contain;}
+.head{flex:0 0 auto; margin-top:2px;}
+.title{font-family:var(--serif); font-weight:700; color:var(--g900); font-size:29px; line-height:1.1; letter-spacing:.2px; max-width:1140px;}
+.content{flex:1 1 auto; min-height:0; width:100%; max-width:1120px; margin:4px auto 0; display:flex; flex-direction:column; justify-content:center;}
+.takeaway{font-family:var(--sans); font-size:17px; line-height:1.3; color:var(--g800); text-align:center;
+  padding-top:6px; margin:6px 40px 4px 40px; font-weight:600;}
+.foot{height:38px; flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px;
+  border-top:1px solid #E4E9E6; margin-top:4px; padding-right:210px; font-family:var(--sans); font-size:11.5px; color:var(--muted); position:relative;}
+.foot-l{letter-spacing:.02em; white-space:nowrap; flex:0 0 auto;}
+.src{font-size:10.5px; line-height:1.15; text-align:center; flex:1 1 auto; color:#66767e; overflow:hidden;}
+.src a{color:#4C6B5B; text-decoration:underline; text-underline-offset:2px;}
+.foot-r{font-weight:700; color:var(--g700); font-size:15px; flex:0 0 auto; margin-left:auto;}
+.foot-r .tot{color:#9bad9f; font-weight:600; font-size:12px;}
 
-.head{margin-top:6px;}
-.head.compact{margin-top:2px;}
-.title{font-family:var(--serif); font-weight:700; color:var(--g900); font-size:30px; line-height:1.12; margin-top:5px; letter-spacing:.2px; max-width:1140px;}
-.head.compact .title{font-size:28px;}
-
-.content{flex:1 1 auto; min-height:0; margin-top:12px; display:flex;}
-
-.foot{height:46px; display:flex; align-items:center; justify-content:center; border-top:1px solid var(--line);
-  margin-top:8px; font-family:var(--sans); font-size:13px; color:var(--muted); position:relative;}
-.foot-l{letter-spacing:.02em;}
-.foot-r{position:absolute; right:0; font-weight:800; color:var(--g700); font-size:16px;}
-.foot-r .tot{color:var(--g300); font-weight:700; font-size:13px;}
-
-/* slides de texto: padrão do template do evento */
-.bullets .content{align-items:center; justify-content:center;}
-.bullets .head{text-align:center;}
-.bullets .head .title{margin-left:auto; margin-right:auto;}
-.body-copy{width:100%; max-width:1010px; margin:0 auto; font-family:var(--serif);
-  font-size:26px; line-height:1.32; color:var(--ink); text-align:justify; hyphens:auto;}
-.body-copy p{margin-bottom:13px;}
-.body-copy p:last-child{margin-bottom:0;}
-.body-copy b{font-weight:700; color:var(--g900);}
-
-.figslide .content{flex-direction:column; align-items:center; justify-content:center;}
+.node{border:1px solid var(--line); border-radius:10px; background:#fff; padding:10px 14px; text-align:center;
+  font-family:var(--sans); box-shadow:0 1px 2px rgba(27,67,50,.06);}
+.node.strong{background:var(--g50); border-color:var(--g300);}
+.node .k{display:block; font-size:11px; color:var(--muted); margin-bottom:3px;}
+.node .v{display:block; font-size:16px; font-weight:700; color:var(--g900); line-height:1.2;}
+.node .s{display:block; font-size:12px; color:var(--muted); line-height:1.25; margin-top:3px;}
+.flow{display:flex; align-items:stretch; justify-content:center; gap:8px; width:100%;}
+.flow .node{flex:1 1 0; min-width:0;}
+.arw{align-self:center; flex:0 0 26px; width:26px; text-align:center; color:var(--g600); font-size:22px; font-weight:700; line-height:1;}
+.vconn{width:2px; height:20px; background:var(--g300); margin:0 auto; position:relative;}
+.vconn::after{content:""; position:absolute; bottom:-7px; left:-4px; border-left:5px solid transparent; border-right:5px solid transparent; border-top:7px solid var(--g600);}
 .fig{width:100%; display:flex; flex-direction:column; align-items:center;}
-.fig-cap{font-family:var(--sans); font-weight:700; color:var(--g800); font-size:16px; text-align:center; margin-bottom:10px; line-height:1.3;}
-.fig-k{display:inline-block; background:var(--g700); color:#fff; font-weight:800; padding:2px 10px; border-radius:6px; margin-right:8px; font-size:14px; letter-spacing:.03em;}
-.fig-card{background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 26px rgba(27,67,50,.10); padding:14px; max-width:100%; cursor:zoom-in;}
-.fig-card img{display:block; max-width:100%; max-height:430px; width:auto; height:auto; border-radius:6px;}
-.fig-src{font-family:var(--sans); color:var(--muted); font-size:16px; font-style:italic; text-align:center; margin-top:9px;}
-
-.tableSlide .content{flex-direction:column; align-items:center; justify-content:center;}
-.tbl{width:100%; display:flex; flex-direction:column; align-items:center;}
-.tbl-wrap{width:100%; border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:0 8px 26px rgba(27,67,50,.08);}
-table{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:16px;}
-thead th{background:linear-gradient(180deg,var(--g700),var(--g800)); color:#fff; text-align:left; padding:11px 14px; font-weight:700; font-size:15.5px; letter-spacing:.02em;}
-tbody td{padding:9px 14px; border-top:1px solid var(--line); vertical-align:top; line-height:1.3;}
+.fig-cap{font-family:var(--sans); font-weight:700; color:var(--g800); font-size:15px; text-align:center; margin-bottom:10px; line-height:1.3;}
+.fig-k{display:inline-block; background:var(--g700); color:#fff; font-weight:700; padding:2px 9px; border-radius:5px; margin-right:7px; font-size:13px;}
+.fig-card{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; cursor:zoom-in;}
+.fig-card img{display:block; max-width:100%; max-height:400px; width:auto; height:auto; border-radius:5px;}
+.fig-src{font-family:var(--sans); color:var(--muted); font-size:12px; text-align:center; margin-top:8px;}
+.row{display:flex; gap:20px; width:100%; align-items:stretch;}
+.row > .panel{flex:1 1 0; min-width:0;}
+.road{max-width:820px; margin:0 auto; width:100%;}
+.road .node{flex:1 1 0;}
+.col{flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:10px;}
+.grid2{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; width:100%;}
+.grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; width:100%;}
+.grid4{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; width:100%;}
+.grid5{display:grid; grid-template-columns:repeat(5,1fr); gap:8px; width:100%; align-items:center;}
+.panel{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:#fff; font-family:var(--sans);}
+.panel.strong{background:var(--g50); border-color:var(--g300);}
+.panel h3{font-family:var(--serif); font-size:20px; color:var(--g900); text-align:center; margin-bottom:10px;}
+.line{display:flex; justify-content:space-between; gap:12px; padding:6px 0; border-top:1px solid var(--line); font-size:14px; line-height:1.25;}
+.line:first-of-type{border-top:none;}
+.line span{color:var(--muted); flex:0 0 auto;}
+.line b{color:var(--ink); font-weight:600; text-align:right;}
+.stack{display:flex; flex-direction:column; gap:7px; width:100%; align-items:center;}
+.stack .node{width:100%;}
+.center-wrap{display:flex; align-items:center; justify-content:center; width:100%;}
+.center-wrap + .grid4{margin-top:20px;}
+.ring{width:960px; height:360px; max-width:100%;}
+.chart{width:100%; max-width:840px; margin:0 auto; font-family:var(--sans);}
+.barrow{display:flex; align-items:center; gap:14px; margin:16px 0;}
+.barlabel{flex:0 0 150px; font-size:14px; color:var(--ink); text-align:right;}
+.bartrack{flex:1 1 auto; background:var(--g50); border:1px solid var(--line); height:34px; border-radius:6px; position:relative;}
+.barfill{height:100%; background:var(--g600); border-radius:5px 0 0 5px;}
+.barfill.alt{background:var(--amber);}
+.barval{position:absolute; right:10px; top:7px; font-size:14px; font-weight:700; color:var(--g900);}
+.chart-cap{text-align:center; font-size:13px; color:var(--muted); margin-top:2px;}
+table{width:100%; border-collapse:collapse; font-family:var(--sans); font-size:13px; line-height:1.25;}
+thead th{background:var(--g800); color:#fff; text-align:left; padding:7px 9px; font-weight:600; font-size:12.5px;}
+tbody td{padding:6px 9px; border-top:1px solid var(--line); vertical-align:top;}
 tbody tr:nth-child(even){background:var(--g50);}
-tbody td:first-child{font-weight:700; color:var(--g800); width:23%;}
+tbody td:first-child{font-weight:600; color:var(--g800); width:22%;}
+.tblcap{font-family:var(--sans); font-size:13px; color:var(--muted); margin:4px 0 8px 0; text-align:center;}
+.refs{font-family:var(--sans); font-size:12.5px; line-height:1.45; columns:2; column-gap:38px;}
+.refs p{break-inside:avoid; margin-bottom:7px;}
+.refs a{color:#41614f;}
+.tblwrap{border:1px solid var(--line); border-radius:10px; overflow:hidden;}
 
-.refSlide .content{align-items:flex-start;}
-.refs{width:100%; columns:2; column-gap:44px; font-family:var(--sans); font-size:16.5px; line-height:1.4; color:#2b3940; text-align:justify;}
-.refs ul{list-style:none;}
-.refs li{margin-bottom:10px; padding-left:16px; text-indent:-16px;}
-
-/* thanks */
-.thanksSlide .content{align-items:center; justify-content:center;}
-.thanks{width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;}
-.thanks-left{max-width:none;}
-.thanks-big{font-family:var(--serif); font-weight:700; color:var(--g900); font-size:96px; line-height:1;}
-.thanks-sub{font-family:var(--sans); color:var(--muted); font-size:24px; margin-top:16px;}
-.thanks-links{margin-top:38px; display:flex; flex-direction:column; gap:16px; align-items:center;}
-.tl{display:flex; flex-direction:column; align-items:center; gap:4px; font-family:var(--sans);}
-.tl-k{flex:0 0 auto; font-weight:800; color:var(--g700); text-transform:uppercase; letter-spacing:.1em; font-size:14.5px;}
-.tl-v{font-size:22px; color:var(--ink);}
-
-/* cover */
-.cover{padding:0; display:none; flex-direction:row; background:#fff;}
-.cover.active{display:flex;}
-.cover::after{display:none;}
-.cover-photo{position:relative; width:46%; height:100%; overflow:hidden;}
+.cover{padding:0; flex-direction:row;}
+.cover .foot{position:absolute; left:60px; right:0; bottom:0; padding-left:0; background:#fff;}
+.cover-photo{position:relative; width:43%; height:100%; overflow:hidden;}
 .cover-photo > img:first-child{width:100%; height:100%; object-fit:cover;}
-.cover-tint{position:absolute; inset:0; background:linear-gradient(180deg, rgba(27,67,50,.55) 0%, rgba(27,67,50,.35) 45%, rgba(27,67,50,.78) 100%);}
-.cover-siepex{position:absolute; top:26px; right:26px; height:96px; width:auto; background:#fff; padding:8px; border-radius:10px; box-shadow:0 6px 20px rgba(0,0,0,.25);}
-.cover-vlabel{position:absolute; left:26px; bottom:26px; color:#fff; font-family:var(--sans); font-weight:800; letter-spacing:.16em; font-size:15px; text-transform:uppercase; opacity:.95;}
-.cover-body{flex:1; padding:52px 54px 40px 50px; display:flex; flex-direction:column;}
-.cover-eyebrow{font-family:var(--sans); font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#2b6047; font-size:15px;}
-.cover-title{font-family:var(--serif); font-weight:700; color:var(--g900); font-size:38px; line-height:1.14; margin-top:14px;}
-.cover-rule{width:88px; height:5px; border-radius:3px; background:linear-gradient(90deg,var(--g600),var(--g300)); margin:22px 0 20px;}
-.cover-authors{list-style:none; display:flex; flex-direction:column; gap:11px;}
+.cover-tint{position:absolute; inset:0; background:rgba(27,67,50,.62);}
+.cover-siepex{position:absolute; top:24px; right:24px; height:88px; background:#fff; padding:8px; border-radius:10px;}
+.cover-vlabel{position:absolute; left:24px; bottom:62px; color:#fff; font-family:var(--sans); font-weight:700; font-size:14px;}
+.cover-body{flex:1; padding:44px 52px 70px 46px; display:flex; flex-direction:column;}
+.cover-kicker{font-family:var(--sans); font-size:13px; color:var(--g700); font-weight:700;}
+.cover-title{font-family:var(--serif); font-weight:700; color:var(--g900); font-size:32px; line-height:1.13; margin-top:12px;}
+.cover-rule{width:76px; height:4px; background:var(--g600); margin:18px 0 16px;}
+.cover-authors{list-style:none; display:flex; flex-direction:column; gap:8px;}
 .cover-authors li{display:flex; flex-direction:column;}
-.cover-authors .nm{font-size:21px; color:var(--ink); font-weight:700;}
-.cover-authors .em{font-family:var(--sans); font-size:15px; color:var(--muted);}
-.cover-orient{font-family:var(--sans); font-size:15px; color:var(--muted); margin-top:14px; font-style:italic;}
-.cover-meta{margin-top:auto; display:flex; flex-direction:column; gap:9px; padding-top:20px;}
-.cover-meta .cm{display:flex; gap:12px; align-items:baseline; font-family:var(--sans);}
-.cm-k{flex:0 0 64px; font-weight:800; color:var(--g700); text-transform:uppercase; letter-spacing:.08em; font-size:13px;}
-.cm-v{font-size:16px; color:var(--ink);}
-.cover-note{font-family:var(--sans); font-size:13px; color:var(--muted); margin-top:16px; letter-spacing:.03em; border-top:1px solid var(--line); padding-top:14px;}
+.cover-authors .nm{font-size:19px; font-weight:700; color:var(--ink);}
+.cover-authors .em{font-family:var(--sans); font-size:13.5px; color:var(--muted);}
+.cover-meta{margin-top:auto; font-family:var(--sans); font-size:13.5px; color:var(--muted); border-top:1px solid var(--line); padding-top:12px;}
+.thanks-big{font-family:var(--serif); font-weight:700; color:var(--g900); font-size:78px; line-height:1; text-align:center;}
+.thanks-sub{font-family:var(--sans); font-size:17px; color:var(--muted); text-align:center; margin:8px 0 18px;}
+.contact{font-family:var(--sans); font-size:14px; line-height:1.7; text-align:center; color:var(--ink);}
 
-/* acesso ao site: mesmo padrão do template, QR centralizado */
-.qrslide .content{flex-direction:column; align-items:center; justify-content:center; gap:16px;}
-.qrslide .qr-img{width:228px; height:228px; border:1px solid var(--line); border-radius:10px; padding:8px; background:#fff;}
-.qrslide .qr-hint{font-family:var(--serif); font-size:24px; color:var(--ink); text-align:center;}
-.qrslide .qr-url{font-family:var(--sans); font-size:16px; color:var(--muted); letter-spacing:.02em;}
-
-/* nav + progress */
-#nav{position:fixed; z-index:50; right:18px; bottom:14px; display:flex; align-items:center; gap:10px; font-family:var(--sans); opacity:.28; transition:opacity .2s;}
+#progress{position:fixed; z-index:60; left:0; top:0; height:4px; background:var(--g500); width:0; transition:width .3s ease;}
+#nav{position:fixed; z-index:50; right:18px; bottom:14px; display:flex; align-items:center; gap:9px; font-family:var(--sans); opacity:.3; transition:opacity .2s;}
 #nav:hover{opacity:1;}
-.navbtn{width:38px; height:38px; border-radius:50%; border:none; cursor:pointer; background:var(--g700); color:#fff; font-size:18px; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,.3);}
+.navbtn{width:36px; height:36px; border-radius:50%; border:1px solid var(--g600); cursor:pointer; background:var(--g700); color:#fff; font-size:17px; display:flex; align-items:center; justify-content:center;}
 .navbtn:hover{background:var(--g600);}
-#counter{color:#cfe3d8; font-size:14px; font-weight:700; letter-spacing:.05em;}
-#progress{position:fixed; z-index:60; left:0; top:0; height:4px; background:linear-gradient(90deg,var(--g500),var(--g300)); width:0; transition:width .25s;}
-
-/* grid overview */
-#grid{position:fixed; inset:0; z-index:80; background:rgba(14,21,18,.97); display:none; padding:34px 44px; overflow:auto;}
+#counter{color:#cfe3d8; font-size:13px; font-weight:700; letter-spacing:.05em;}
+#notes{position:fixed; z-index:70; left:24px; bottom:24px; width:min(760px,62vw); max-height:210px; overflow:auto;
+  background:rgba(14,21,18,.96); border:1px solid #355046; border-radius:10px; padding:16px 20px;
+  color:#dceae2; font-family:var(--sans); font-size:14px; line-height:1.5; display:none;}
+#notes.open{display:block;}
+.node a,.panel h3 a,.contact a{color:#22543B; text-decoration:underline; text-underline-offset:2px;}
+.figbtn{position:absolute; left:50%; top:9px; transform:translateX(-50%); z-index:3;
+  border:1px solid var(--line); border-radius:16px; background:#fff; color:var(--g700);
+  font-family:var(--sans); font-size:11.5px; padding:5px 12px; cursor:pointer;}
+.figbtn:hover{border-color:var(--g600); color:var(--g900);}
+#lightbox{position:fixed; inset:0; z-index:95; background:rgba(14,21,18,.94); display:none;
+  flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:32px 48px; color:#e4f0e9;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:80vw; max-height:72vh; background:#fff; border-radius:8px; box-shadow:0 8px 30px rgba(0,0,0,.35);}
+#lightbox .lbcap{font-family:var(--sans); font-size:15px; text-align:center; line-height:1.35; max-width:900px;}
+#lightbox .lbsrc{font-family:var(--sans); font-size:12px; color:#9fb8ac; text-align:center;}
+#lightbox .lbbar{display:flex; align-items:center; gap:10px;}
+#lightbox button{border:1px solid #355046; border-radius:16px; background:#182420; color:#dceae2;
+  font-family:var(--sans); font-size:13px; padding:6px 14px; cursor:pointer;}
+#lightbox button:hover{border-color:var(--g500);}
+#notes h4{font-size:12px; color:#9cc4ad; margin-bottom:8px;}
+#notes p{margin-bottom:7px;}
+#grid{position:fixed; inset:0; z-index:80; background:rgba(14,21,18,.97); display:none; padding:30px 44px; overflow:auto;}
 #grid.open{display:block;}
-#grid h3{color:#cfe3d8; font-family:var(--sans); font-size:14px; letter-spacing:.14em; text-transform:uppercase; margin:18px 0 10px;}
-#grid .ggroup{display:flex; flex-wrap:wrap; gap:10px;}
-.gtile{width:120px; height:68px; border-radius:8px; background:#182420; border:1px solid #2a3a33; color:#9fb8ac;
-  font-family:var(--sans); font-size:13px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:8px 9px;}
+#grid h3{color:#cfe3d8; font-family:var(--sans); font-size:13px; margin:14px 0 8px;}
+.ggroup{display:flex; flex-wrap:wrap; gap:8px;}
+.gtile{width:128px; min-height:60px; border-radius:8px; background:#182420; border:1px solid #2a3a33; color:#9fb8ac;
+  font-family:var(--sans); font-size:12px; cursor:pointer; display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; padding:7px 8px;}
 .gtile:hover{background:#20302a; border-color:var(--g500); color:#fff;}
-.gtile .gn{font-size:16px; color:#e4f0e9;}
-.gtile .gt{font-size:10.5px; line-height:1.15; color:#7f978c; max-height:30px; overflow:hidden;}
-
-/* lightbox */
-#lb{position:fixed; inset:0; z-index:90; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; cursor:zoom-out;}
-#lb.open{display:flex;}
-#lb img{max-width:94vw; max-height:94vh; border-radius:8px;}
+.gtile .gn{font-size:14px; color:#e4f0e9;}
+.gtile .gt{line-height:1.15; color:#7f978c; max-height:28px; overflow:hidden;}
+@media(prefers-reduced-motion:reduce){
+  .slide{transition:none; transform:none;}
+  #progress{transition:none;}
+}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <div id="stage">
 
-  <section class="slide cover" data-block="Capa">
-    <div class="cover-photo">
-      <img src="assets/cover.jpg" alt="">
-      <div class="cover-tint"></div>
-      <img class="cover-siepex" src="assets/logo_siepex_full.png" alt="VIII SIEPEX">
-      <div class="cover-vlabel">VIII SIEPEX · 2026</div>
+<section class="slide cover" data-block="Abertura">
+  <div class="cover-photo">
+    <img src="assets/cover.jpg" alt="">
+    <div class="cover-tint"></div>
+    <img class="cover-siepex" src="assets/logo_siepex_full.png" alt="VIII SIEPEX">
+    <div class="cover-vlabel">VIII SIEPEX · 2026</div>
+  </div>
+  <div class="cover-body">
+    <div class="cover-kicker">Oficina · revisão visual v2</div>
+    <h1 class="cover-title">Harness, agentes e IA: engenharia do ambiente de execução</h1>
+    <div class="cover-rule"></div>
+    <ul class="cover-authors">
+      <li><span class="nm">Kelvin Rebelo de Oliveira</span><span class="em"><a href="mailto:kelvinrebelosw@gmail.com" target="_blank" rel="noopener">kelvinrebelosw@gmail.com</a></span></li>
+      <li><span class="nm">Luiz Guimarães Silva</span><span class="em"><a href="mailto:luiznetto.0102@gmail.com" target="_blank" rel="noopener">luiznetto.0102@gmail.com</a></span></li>
+      <li><span class="nm">Carlos Augusto dos Santos Barbosa</span><span class="em"><a href="mailto:carlosaugustoprog@gmail.com" target="_blank" rel="noopener">carlosaugustoprog@gmail.com</a></span></li>
+    </ul>
+    <div class="cover-meta">Orientador: Prof. Adalberto Melo &nbsp;·&nbsp; 26 de novembro de 2026, 19h30 às 21h30 &nbsp;·&nbsp; IFPA, Campus Ananindeua, Sala 04</div>
+  </div>
+  <template data-notes>
+    <p>Esta é a cópia revisada do deck original de 46 slides. A versão original permanece publicada em kelvinoliveiracode.github.io/slide-temporario e não foi alterada.</p>
+    <p>Formato: 30 slides principais e 6 slides de apêndice. Dois apresentadores cobrem 15 slides principais cada. Os dois slides de SelfEvoPI são apresentados em conjunto.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: programação da oficina, VIII SIEPEX 2026</span><span class="foot-r">1<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Abertura">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Mapa da oficina</h2></div>
+  <div class="content">
+    <div class="center-wrap"><div class="node strong" style="width:420px"><span class="k">Percurso</span><span class="v">Do modelo ao harness auto-evolutivo</span></div></div>
+    
+    <div class="grid4">
+      <div class="node"><span class="v">Fundamentos</span><span class="s">Modelos, tokens, embeddings, loop</span></div>
+      <div class="node"><span class="v">Arquitetura</span><span class="s">Agente, camadas, harness, tax</span></div>
+      <div class="node"><span class="v">Extensibilidade</span><span class="s">AGENTS.md, skills, MCP, A2A, AG UI</span></div>
+      <div class="node"><span class="v">Ferramentas</span><span class="s">Laboratórios, harness, instalação</span></div>
+      <div class="node"><span class="v">Verificação</span><span class="s">Observabilidade, memória, segurança</span></div>
+      <div class="node"><span class="v">Avaliação</span><span class="s">Benchmarks, casos e armadilhas</span></div>
+      <div class="node"><span class="v">Demonstração</span><span class="s">Roteiro guiado e síntese</span></div>
+      <div class="node"><span class="v">SelfEvoPI</span><span class="s">Definição e ciclo de auto-evolução</span></div>
     </div>
-    <div class="cover-body">
-      <div class="cover-eyebrow">Oficina · VIII SIEPEX 2026</div>
-      <h1 class="cover-title">Harness, Automações e Orquestração: Desenvolvimento e Utilização de Agentes de IA na Criação de Tecnologias Emergentes</h1>
-      <div class="cover-rule"></div>
-      <ul class="cover-authors"><li><span class="nm">Kelvin Rebelo de Oliveira</span><span class="em">kelvinrebelosw@gmail.com</span></li><li><span class="nm">Luiz Guimarães Silva</span><span class="em">luiznetto.0102@gmail.com</span></li><li><span class="nm">Carlos Augusto dos Santos Barbosa</span><span class="em">carlosaugustoprog@gmail.com</span></li></ul>
-      <div class="cover-orient">Orientador: Prof. Adalberto Melo</div>
-      <div class="cover-meta">
-        <div class="cm"><span class="cm-k">Data</span><span class="cm-v">26 de novembro de 2026 · 19h30 às 21h30</span></div>
-        <div class="cm"><span class="cm-k">Local</span><span class="cm-v">IFPA, Campus Ananindeua · Sala 04</span></div>
+  </div>
+  <p class="takeaway">O mapa conecta decisões de modelo, arquitetura de harness e verificação em um único percurso de duas horas.</p>
+  <template data-notes>
+    <p>Blocos 1 e 3 da versão original: abertura, objetivos e panorama dos laboratórios globais de IA.</p>
+    <p>Bloco 2: fundamentos de modelos, LLM e SLM, embeddings, decisão e licenças open weight. Bloco 4: arquitetura de agentes, harness, protocolos abertos, orquestração, loop engineering e autoaperfeiçoamento. Bloco 5: trilha de estudos, mapa conceitual, referências e discussão.</p>
+    <p>Abordagem didática: oficina conceitual e arquitetural com diagramas e comparações práticas, pensada para nivelar iniciantes e aprofundar desenvolvedores. O objetivo é separar fundamentos duradouros de ferramentas passageiras.</p>
+  <p>A divisão entre apresentadores acompanha os blocos temáticos. Cada bloco termina em uma conclusão curta; o restante da explicação fica nas notas para ser dito em voz alta.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: elaborado pelos autores, 2026</span><span class="foot-r">2<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig1" data-block="Fundamentos">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Mapa mental dos modelos de IA</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 1</span> Camadas conceituais da Inteligência Artificial até os Agentes Autônomos</figcaption>
+      <div class="fig-card" data-zoom="assets/fig1.png"><img src="assets/fig1.png" alt="Camadas conceituais da Inteligência Artificial até os Agentes Autônomos"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores com base em Russell e Norvig (2021) e Wang et al. (2024).</div>
+    </figure>
+  </div>
+  <p class="takeaway">A família escolhida define o que o agente percebe, decide e consegue gerar, e muda o custo de cada tarefa.</p>
+  <template data-notes>
+    <p>Hierarquia entre IA, aprendizado de máquina e agentes: camadas conceituais que vão da inteligência artificial ampla até agentes autônomos, com base em Russell e Norvig (2021) e Wang et al. (2024).</p>
+    <p>Taxonomia completa por entrada, saída e uso principal fica no apêndice. LLM lida com texto e código extenso e produz texto estruturado. SLM trabalha com texto curto ou estruturado e responde rápido. Modelos de raciocínio produzem cadeia de pensamento. Modelos multimodais aceitam texto, imagem, áudio e vídeo. Embeddings produzem vetores numéricos densos. Modelos de decisão produzem rótulos e scores. Modelos de difusão geram imagem, vídeo ou áudio.</p>
+  <p>A classificação por entrada, saída e uso principal evita escolher modelos apenas por popularidade. O mesmo agente pode combinar famílias diferentes em etapas distintas do loop.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: Bommasani et al. (2022); Russell e Norvig (2021); Wang et al. (2024)</span><span class="foot-r">3<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Fundamentos">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">LLM e SLM em dois painéis</h2></div>
+  <div class="content">
+    <div class="row">
+      <div class="panel">
+        <h3>LLM, grande porte</h3>
+        <div class="line"><span>Escala</span><b>Dezenas a centenas de bilhões</b></div>
+        <div class="line"><span>Infraestrutura</span><b>Clusters de GPUs em nuvem</b></div>
+        <div class="line"><span>Latência</span><b>Moderada a alta, em segundos</b></div>
+        <div class="line"><span>Custo</span><b>Mais elevado por token</b></div>
+        <div class="line"><span>Papel</span><b>Orquestrador e planejador</b></div>
       </div>
-      <div class="cover-note">Semana Integrada de Ensino, Pesquisa e Extensão &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
+      <div class="panel">
+        <h3>SLM, pequeno porte</h3>
+        <div class="line"><span>Escala</span><b>De 1 a cerca de 14 bilhões</b></div>
+        <div class="line"><span>Infraestrutura</span><b>Notebooks, estações e borda</b></div>
+        <div class="line"><span>Latência</span><b>Muito baixa, em milissegundos</b></div>
+        <div class="line"><span>Custo</span><b>Reduzido ou zero no próprio hardware</b></div>
+        <div class="line"><span>Papel</span><b>Subagents, triagem e extração</b></div>
+      </div>
     </div>
-  </section>
+  </div>
+  <p class="takeaway">LLMs planejam e sintetizam; SLMs executam tarefas estreitas com latência baixa e custo reduzido.</p>
+  <template data-notes>
+    <p>Comparativo técnico completo está no apêndice. A escala de parâmetros separa dezenas ou centenas de bilhões, nos LLMs, de 1 a cerca de 14 bilhões, nos SLMs. Infraestrutura, latência, custo por milhão de tokens, amplitude de conhecimento e papel em agentes mudam junto com a escala.</p>
+    <p>Modelos fechados são acessados por API comercial, com arquitetura, pesos e dados de treino sigilosos. Modelos open weight publicam os parâmetros treinados para download, permitindo execução local, quantização e ajuste fino. Open weight não é open source pleno: liberar pesos raramente inclui código completo de treino e conjuntos de dados originais. As licenças variam de Apache 2.0 e MIT a licenças comunitárias com restrições comerciais, como Llama e Gemma.</p>
+    <p>Matriz de decisão: escolha entre modelos fechados, open weight e SLMs conforme privacidade, custo, latência, customização e dependência de fornecedor. A tabela completa de trade-offs fica no apêndice.</p>
+  <p>Na prática, a escolha combina custo por token, privacidade, latência e necessidade de personalização. O comparativo completo com trade-offs fica no apêndice.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: Belcak et al. (2025), NVIDIA Research; elaborado pelos autores (2026)</span><span class="foot-r">4<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide qrslide" data-block="Acesso ao site">
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
+<section class="slide" data-block="Fundamentos">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Tokens, contexto e inferência</h2></div>
+  <div class="content">
+    <div class="flow">
+      <div class="node"><span class="k">Entrada</span><span class="v">Texto</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Unidades</span><span class="v">Tokens</span></div><span class="arw">›</span>
+      <div class="node strong"><span class="k">Limite</span><span class="v">Janela de contexto</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Pesos</span><span class="v">Parâmetros</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Saída</span><span class="v">Próximo token</span></div>
     </div>
-    <div class="head">
-      <h2 class="title">ACOMPANHE A APRESENTAÇÃO PELO SITE</h2>
+    <div class="row" style="margin-top:24px">
+      <div class="node"><span class="v">Treinamento</span><span class="s">Ajusta os pesos com grande volume de dados</span></div>
+      <div class="node"><span class="v">Inferência</span><span class="s">Gera respostas token a token em tempo real</span></div>
+      <div class="node"><span class="v">Probabilidade</span><span class="s">Distribuição do próximo token dado o contexto</span></div>
     </div>
-    <div class="content">
-      <img class="qr-img" src="assets/qr_site.png" alt="QR code para o site da apresentação">
-      <p class="qr-hint">Abra no celular para acompanhar a versão mais recente dos slides.</p>
-      <p class="qr-url">kelvinoliveiracode.github.io/slide-temporario</p>
-    </div>
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">2<span class="tot">/46</span></div>
-    </div>  </section>
+  </div>
+  <p class="takeaway">O modelo calcula o próximo token por probabilidade, sempre dentro de uma janela de trabalho limitada.</p>
+  <template data-notes>
+    <p>Tokens são unidades básicas de texto, palavras, sílabas ou símbolos, processadas numericamente pelo modelo. Parâmetros são pesos numéricos ajustados durante o treinamento que armazenam padrões estatísticos e conhecimento.</p>
+    <p>A janela de contexto é o limite máximo de tokens que o modelo mantém ativos simultaneamente na memória de trabalho. Treinamento ajusta os pesos com grande volume de dados. Inferência gera respostas token a token em tempo real. A natureza é probabilística: o modelo calcula a distribuição de probabilidade do próximo token mais coerente dado todo o contexto anterior.</p>
+    <p>Modelos discriminativos e de decisão mapeiam entradas para classes, probabilidades ou ações discretas, com fronteiras mensuráveis e comportamento determinístico. Modelos generativos produzem sequências novas e abertas, mas exigem validação contra alucinações. Sistemas robustos usam classificadores como filtros de entrada e roteadores antes dos modelos generativos.</p>
+  <p>A janela limitada explica por que contexto poluído degrada a decisão: instruções antigas competem com a tarefa atual por atenção e por tokens.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: Russell e Norvig (2021); Wang et al. (2024); elaborado pelos autores (2026)</span><span class="foot-r">5<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide bullets" data-block="Bloco 1 · Abertura">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
+<section class="slide" data-block="Fundamentos">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Embeddings e busca semântica</h2></div>
+  <div class="content">
+    <div class="flow">
+      <div class="node"><span class="k">Entrada</span><span class="v">Texto</span></div><span class="arw">›</span>
+      <div class="node strong"><span class="k">Representação</span><span class="v">Vetor</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Índice</span><span class="v">Banco vetorial</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Consulta</span><span class="v">Busca por proximidade</span></div>
     </div>
-    <div class="head">
-      <h2 class="title">ORGANIZAÇÃO DA OFICINA E EQUIPE DE MINISTRANTES</h2>
+    <div class="grid3" style="margin-top:24px">
+      <div class="node"><span class="v">Significado</span><span class="s">Conceitos próximos ocupam regiões próximas</span></div>
+      <div class="node"><span class="v">Intenção</span><span class="s">Busca supera correspondência exata de palavras</span></div>
+      <div class="node"><span class="v">Memória</span><span class="s">Histórico e trajetórias recuperadas sob demanda</span></div>
     </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Bloco 1 e Bloco 3:</b> abertura, objetivos da oficina e panorama dos laboratórios globais de IA.</p><p><b>Bloco 2:</b> fundamentos de modelos, diferença entre LLMs, SLMs, embeddings, decisão e licenças open weight.</p><p><b>Bloco 4 e Bloco 5:</b> arquitetura de agentes, harness, protocolos abertos, orquestração, loop engineering e autoaperfeiçoamento.</p><p><b>Bloco 6:</b> trilha de estudos recomendada, mapa conceitual integrado, referências e discussão aberta.</p><p><b>Abordagem didática:</b> oficina conceitual e arquitetural com diagramas e comparações práticas, pensada para nivelar iniciantes e aprofundar desenvolvedores.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">3<span class="tot">/46</span></div>
-    </div>
-  </section>
+  </div>
+  <p class="takeaway">Proximidade no espaço vetorial recupera trechos por intenção, sem exigir palavras idênticas.</p>
+  <template data-notes>
+    <p>Modelos de embeddings convertem textos, trechos de código ou imagens em vetores numéricos em um espaço multidimensional. Conceitos semanticamente semelhantes ocupam regiões próximas, mesmo sem palavras idênticas.</p>
+    <p>A busca semântica localiza trechos relevantes em grandes bases de código ou documentos por intenção. Na memória de agentes, sustenta a indexação de histórico, trajetórias passadas e recuperação de contexto sob demanda, como em sistemas RAG. Vetores são calculados uma única vez e consultados em milissegundos por bancos vetoriais.</p>
+  <p>Na memória de agentes, a recuperação por proximidade sustenta RAG. O agente indexa trechos uma vez e busca apenas o necessário para a próxima ação.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: elaborado pelos autores (2026), com base em Bommasani et al. (2022)</span><span class="foot-r">6<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide bullets" data-block="Bloco 1 · Abertura">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">INTRODUÇÃO: UM MAPA INICIAL PARA O ECOSSISTEMA DE AGENTES</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Desafio atual:</b> quem inicia em IA encontra termos dispersos como harness, subagents, skills, MCP, A2A e orquestradores sem uma visão conectada.</p><p><b>Inclusão tecnológica:</b> traduzir conceitos avançados em linguagem acessível democratiza o desenvolvimento de soluções locais e acadêmicas.</p><p><b>O que você levará hoje:</b> critérios objetivos para escolher modelos, entender como agentes operam em loop e estruturar fluxos de trabalho seguros.</p><p><b>Foco no essencial:</b> separar fundamentos arquiteturais duradouros de ferramentas passageiras para orientar seus próximos passos de estudo.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">4<span class="tot">/46</span></div>
-    </div>
-  </section>
+<section class="slide" data-figs="fig4" data-block="Fundamentos">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">O loop do agente</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 4</span> Ciclo operacional contínuo de um agente de inteligência artificial</figcaption>
+      <div class="fig-card" data-zoom="assets/fig4.png"><img src="assets/fig4.png" alt="Ciclo operacional contínuo de um agente de inteligência artificial"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores com base em Wang et al. (2024) e Yao et al. (2023).</div>
+    </figure>
+  </div>
+  <p class="takeaway">O agente é o loop que observa, decide, age e incorpora o resultado antes de repetir.</p>
+  <template data-notes>
+    <p>Ciclo operacional contínuo: observar entradas e estado, raciocinar sobre o plano, agir com ferramentas, incorporar o resultado ao contexto e repetir. Baseado em Wang et al. (2024) e Yao et al. (2023).</p>
+    <p>O mesmo loop aparece na outra ordem didática: percepção, decisão e execução. A condição de parada e o verificador fazem parte do harness, não do modelo.</p>
+  <p>Yao et al. (2023) descrevem o padrão que alterna raciocínio e ação. A condição de parada e o verificador pertencem ao harness, não ao modelo.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://www.harness.io/blog/agent-loop-new-os" target="_blank" rel="noopener">Harness.io, The Agent Loop Is the New OS</a>; Wang et al. (2024)</span><span class="foot-r">7<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide figslide" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">HIERARQUIA ENTRE IA, APRENDIZADO DE MÁQUINA E AGENTES</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 1</span> Camadas conceituais da Inteligência Artificial até os Agentes Autônomos</figcaption>
-        <div class="fig-card" data-zoom="assets/fig1.png" title="Clique para ampliar"><img src="assets/fig1.png" alt="Camadas conceituais da Inteligência Artificial até os Agentes Autônomos"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em Russell e Norvig (2021) e Wang et al. (2024).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">5<span class="tot">/46</span></div>
-    </div>
-  </section>
+<section class="slide" data-figs="fig5" data-block="Do chatbot ao agente">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Chatbot, copiloto, agente</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 5</span> Comparação estrutural entre chatbot simples, assistente com ferramentas e agente autônomo</figcaption>
+      <div class="fig-card" data-zoom="assets/fig5.png"><img src="assets/fig5.png" alt="Comparação estrutural entre chatbot simples, assistente com ferramentas e agente autônomo"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">A mudança é o loop com ferramentas e estado persistido, não o tamanho do modelo.</p>
+  <template data-notes>
+    <p>Comparação estrutural entre chatbot simples, assistente com ferramentas e agente autônomo. O chatbot responde em uma troca. O copiloto recebe contexto do projeto e sugere alterações. O agente executa em ciclo, observa resultados e decide a próxima ação.</p>
+    <p>Weng (2023) descreve o agente como modelo mais planejamento, memória e ferramentas. Wang et al. (2024) organizam a survey sobre agentes autônomos baseados em LLMs.</p>
+  <p>O copiloto sugere dentro do editor; o agente fecha o loop fora dele. A diferença prática é quem observa o resultado e decide a próxima ação.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: Weng (2023); Wang et al. (2024); elaborado pelos autores (2026)</span><span class="foot-r">8<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide bullets alt" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">COMO FUNCIONA UM LLM: TOKENS, CONTEXTO E INFERÊNCIA</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Tokens:</b> unidades básicas de texto (palavras, sílabas ou símbolos) processadas numericamente pelo modelo.</p><p><b>Parâmetros:</b> pesos numéricos ajustados durante o treinamento que armazenam padrões estatísticos e conhecimento.</p><p><b>Janela de contexto:</b> limite máximo de tokens que o modelo consegue manter ativos simultaneamente na memória de trabalho.</p><p><b>Treinamento versus inferência:</b> o treinamento ajusta os pesos com grande volume de dados; a inferência gera respostas token a token em tempo real.</p><p><b>Natura probabilística:</b> o modelo calcula a distribuição de probabilidade do próximo token mais coerente dado todo o contexto anterior.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">6<span class="tot">/46</span></div>
-    </div>
-  </section>
+<section class="slide" data-figs="fig6" data-block="Do chatbot ao agente">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Anatomia do agente em camadas</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 6</span> Componentes estruturais que orbitam o modelo base dentro de um agente</figcaption>
+      <div class="fig-card" data-zoom="assets/fig6.png"><img src="assets/fig6.png" alt="Componentes estruturais que orbitam o modelo base dentro de um agente"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores com base em Weng (2023).</div>
+    </figure>
+  </div>
+  <p class="takeaway">O modelo é uma camada do agente; memória, ferramentas e orquestração completam o sistema.</p>
+  <template data-notes>
+    <p>Componentes estruturais que orbitam o modelo base dentro de um agente, com base em Weng (2023). A camada de orquestração decide sequência e paralelismo. Skills trazem procedimentos especializados. Memória guarda sessão, projeto e estado externo. Ferramentas conectam leitura, escrita e rede. O núcleo de raciocínio é o modelo.</p>
+    <p>Na panorâmica de sistemas, a arquitetura agêntica combina planejamento, memória, ferramentas e feedback em camadas. A referência GrapeCity, Agent System Panorama, não teve URL verificada durante a revisão.</p>
+  <p>Essa divisão reaparece no mapa integrado: modelos na base, protocolos acima, harness e orquestração no topo. Cada camada resolve um tipo de problema.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: GrapeCity, Agent System Panorama; <a href="https://docs.cloud.google.com/architecture/agentic-ai-overview" target="_blank" rel="noopener">Google Cloud, Agentic AI</a>; Weng (2023)</span><span class="foot-r">9<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide tableSlide" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
+<section class="slide" data-block="Harness">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Harness: cérebro e estrutura</h2></div>
+  <div class="content">
+    <div class="center-wrap">
+      <svg viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="Modelo dentro do harness com ferramentas, estado, permissões e ciclo">
+        <rect x="160" y="20" width="600" height="290" rx="18" fill="#fff" stroke="#2D6A4F" stroke-width="2"/>
+        <text x="180" y="48" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#22543B">HARNESS</text>
+        <circle cx="460" cy="170" r="88" fill="#F1F8F4" stroke="#95D5B2" stroke-width="2"/>
+        <text x="460" y="164" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700" fill="#1B4332">LLM</text>
+        <text x="460" y="190" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" fill="#5B6B72">raciocínio</text>
+        <rect x="185" y="96" width="170" height="54" rx="9" fill="#fff" stroke="#D7E7DD"/>
+        <text x="270" y="119" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1B4332">Ferramentas</text>
+        <text x="270" y="138" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#5B6B72">mãos e olhos</text>
+        <rect x="565" y="96" width="170" height="54" rx="9" fill="#fff" stroke="#D7E7DD"/>
+        <text x="650" y="119" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1B4332">Memória</text>
+        <text x="650" y="138" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#5B6B72">estado persistido</text>
+        <rect x="185" y="200" width="170" height="54" rx="9" fill="#fff" stroke="#D7E7DD"/>
+        <text x="270" y="223" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1B4332">Permissões</text>
+        <text x="270" y="242" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#5B6B72">limites de ação</text>
+        <rect x="565" y="200" width="170" height="54" rx="9" fill="#fff" stroke="#D7E7DD"/>
+        <text x="650" y="223" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#1B4332">Ciclo</text>
+        <text x="650" y="242" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="11" fill="#5B6B72">execução e verificação</text>
+      </svg>
     </div>
-    <div class="head compact">
-      <h2 class="title">TAXONOMIA DOS PRINCIPAIS MODELOS DE IA APLICADA</h2>
-    </div>
-    <div class="content">
-      <figure class="tbl">
-        <figcaption class="fig-cap"><span class="fig-k">Tabela 1</span> Classificação dos tipos de modelos de IA por entrada, saída e aplicação típica</figcaption>
-        <div class="tbl-wrap"><table><thead><tr><th>Categoria</th><th>Entrada Típica</th><th>Saída Típica</th><th>Uso Principal em Sistemas</th></tr></thead><tbody><tr><td>LLM (Grande Porte)</td><td>Texto e código extenso</td><td>Texto estruturado e código</td><td>Planejamento complexo, síntese e geração geral</td></tr><tr><td>SLM (Pequeno Porte)</td><td>Texto curto ou estruturado</td><td>Texto rápido ou JSON</td><td>Execução local, baixa latência e tarefas pontuais</td></tr><tr><td>Modelo de Raciocínio</td><td>Problemas lógicos e código</td><td>Cadeia de pensamento e resposta</td><td>Matemática, depuração profunda e verificação</td></tr><tr><td>Modelo Multimodal</td><td>Texto, imagem, áudio e vídeo</td><td>Texto, ações ou áudio</td><td>Análise de interfaces, documentos visuais e voz</td></tr><tr><td>Modelo de Embeddings</td><td>Texto, código ou imagem</td><td>Vetor numérico denso</td><td>Busca semântica, agrupamento e memória</td></tr><tr><td>Decisão e Classificação</td><td>Dados tabulares ou texto</td><td>Rótulo, classe ou score</td><td>Triagem rápida, moderação e detecção de risco</td></tr><tr><td>Modelo de Difusão</td><td>Texto ou imagem base</td><td>Imagem, vídeo ou áudio</td><td>Geração visual, prototipagem e mídia sintética</td></tr></tbody></table></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em Bommasani et al. (2022) e documentações técnicas (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">7<span class="tot">/46</span></div>
-    </div>
-  </section>
+  </div>
+  <p class="takeaway">O harness dá ao modelo mãos, olhos, memória e limites, transformando raciocínio em ação controlada.</p>
+  <template data-notes>
+    <p>Harness é a camada de software e infraestrutura que envolve o modelo, fornecendo ferramentas, gerenciamento de estado, permissões e ciclo de execução.</p>
+    <p>Separação entre cérebro e corpo: o LLM fornece o raciocínio; o harness fornece as mãos, os olhos, a memória e os limites de segurança. Otimizar o ambiente ao redor do modelo gera ganhos imediatos sem treinar novos pesos.</p>
+  <p>Sem essa estrutura, um modelo com acesso direto a terminal e rede agiria sem limites explícitos. O harness é o que torna a ação auditável.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/" target="_blank" rel="noopener">Microsoft Learn</a>; <a href="https://docs.ag2.ai/" target="_blank" rel="noopener">AG2 Docs</a></span><span class="foot-r">10<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide tableSlide" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
+<section class="slide" data-block="Harness">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Harness Tax</h2></div>
+  <div class="content">
+    <div class="chart">
+      <div class="barrow"><div class="barlabel">Harness mínimo</div><div class="bartrack"><div class="barfill" style="width:7.2%"></div></div><div style="flex:0 0 54px;font-weight:700;color:#1B4332">5x</div></div>
+      <div class="barrow"><div class="barlabel">Harness com overhead</div><div class="bartrack"><div class="barfill alt" style="width:100%"></div></div><div style="flex:0 0 54px;font-weight:700;color:#9A5B12">70x</div></div>
+      <div class="chart-cap">Mesmo modelo, mesma tarefa, consumo diferente de tokens.</div>
     </div>
-    <div class="head compact">
-      <h2 class="title">LLM VERSUS SLM: ESCALA, CUSTO E EXECUÇÃO LOCAL</h2>
+    <div class="grid3" style="margin-top:14px">
+      <div class="node"><span class="v">Custo</span><span class="s">Tokens por tarefa variam com o ambiente</span></div>
+      <div class="node"><span class="v">Acurácia</span><span class="s">Taxa de acerto também muda</span></div>
+      <div class="node"><span class="v">Alavanca</span><span class="s">Melhorar o harness não exige treino</span></div>
     </div>
-    <div class="content">
-      <figure class="tbl">
-        <figcaption class="fig-cap"><span class="fig-k">Tabela 2</span> Comparação técnica entre Grandes Modelos (LLMs) e Pequenos Modelos (SLMs)</figcaption>
-        <div class="tbl-wrap"><table><thead><tr><th>Critério Técnico</th><th>LLM (Grande Porte)</th><th>SLM (Pequeno Porte)</th></tr></thead><tbody><tr><td>Escala de parâmetros</td><td>Dezenas a centenas de bilhões</td><td>De 1 bilhão a cerca de 14 bilhões</td></tr><tr><td>Infraestrutura exigida</td><td>Clusters de GPUs em nuvem</td><td>Notebooks, estações locais ou borda</td></tr><tr><td>Latência por resposta</td><td>Moderada a alta (segundos)</td><td>Muito baixa (milissegundos)</td></tr><tr><td>Custo por milhão de tokens</td><td>Mais elevado, proporcional ao porte</td><td>Reduzido ou zero em hardware próprio</td></tr><tr><td>Amplitude de conhecimento</td><td>Enciclopédica e generalista</td><td>Focada em domínio ou instruções</td></tr><tr><td>Papel ideal em agentes</td><td>Orquestrador e planejador central</td><td>Subagents rápidos, triagem e extração</td></tr></tbody></table></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em Belcak et al. (2025) e métricas de inferência (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">8<span class="tot">/46</span></div>
-    </div>
-  </section>
+  </div>
+  <p class="takeaway">O ambiente pode multiplicar por 70 o consumo de tokens do mesmo modelo, mesmo com a mesma tarefa.</p>
+  <template data-notes>
+    <p>Fenômeno do Harness Tax: estudos mostram que o mesmo modelo pode variar drasticamente em taxa de acerto e consumir de 5x a 70x mais tokens conforme o harness.</p>
+    <p>Por que estudar harness engineering: otimizar o ambiente ao redor do modelo gera ganhos imediatos sem precisar treinar pesos novos. A referência solicitada é UC Berkeley / Arena, HarnessTax, 2026. Não foi possível verificar uma URL pública estável para essa referência durante a revisão, por isso ela aparece apenas em texto.</p>
+  <p>Os valores de 5x e 70x vêm da referência citada e não foram recalculados nesta revisão. Eles mostram que a engenharia de ambiente tem efeito mensurável.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: UC Berkeley / Arena, HarnessTax (2026), referência sem URL verificada</span><span class="foot-r">11<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide bullets alt" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">MODELOS DE EMBEDDINGS E REPRESENTAÇÃO SEMÂNTICA</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Definição:</b> modelos que convertem textos, trechos de código ou imagens em vetores numéricos em um espaço multidimensional.</p><p><b>Proximidade de significado:</b> conceitos semanticamente semelhantes ocupam regiões próximas no espaço vetorial, mesmo sem palavras idênticas.</p><p><b>Busca semântica:</b> permite localizar trechos relevantes em grandes bases de código ou documentos por intenção, superando buscas exatas.</p><p><b>Memória de agentes:</b> sustenta a indexação de histórico, trajetórias passadas e recuperação de contexto sob demanda (como em sistemas RAG).</p><p><b>Eficiência operacional:</b> vetores são calculados uma única vez e consultados em milissegundos por bancos vetoriais.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">9<span class="tot">/46</span></div>
-    </div>
-  </section>
+<section class="slide" data-figs="fig7" data-block="Harness">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Componentes do harness</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 7</span> Módulos internos responsáveis pelo controle, segurança e eficiência de um harness</figcaption>
+      <div class="fig-card" data-zoom="assets/fig7.png"><img src="assets/fig7.png" alt="Módulos internos responsáveis pelo controle, segurança e eficiência de um harness"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores com base em arquiteturas de harness abertos (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">Middleware e sandbox transformam intenção em ação verificável, com aprovação e registro antes do efeito.</p>
+  <template data-notes>
+    <p>Módulos internos responsáveis pelo controle, segurança e eficiência de um harness: cliente de chat, pipeline de chamadas, ferramentas, memória, middleware de aprovação e observabilidade, sandbox e UX de aplicação.</p>
+    <p>O sandbox roda com ambiente mínimo e allowlist, sem repassar segredos para o código gerado. O middleware registra decisões e permite aprovação humana antes de efeitos externos. A tabela completa de componentes está no apêndice.</p>
+  <p>Cada bloco precisa de verificador próprio, como no SelfEvoPI. Sem isso, uma mudança no pipeline passa despercebida até causar regressão.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/" target="_blank" rel="noopener">Microsoft Learn</a>; <a href="https://docs.ag2.ai/" target="_blank" rel="noopener">AG2 Docs</a></span><span class="foot-r">12<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide bullets" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">MODELOS DE DECISÃO E CLASSIFICAÇÃO VERSUS GENERATIVOS</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Modelos discriminativos e de decisão:</b> mapeiam entradas diretamente para classes, probabilidades ou ações discretas (exemplos: árvores de decisão, classificadores e redes dedicadas).</p><p><b>Modelos generativos:</b> produzem sequências novas e abertas de tokens, imagens ou código a partir de distribuições aprendidas.</p><p><b>Previsibilidade e auditoria:</b> classificadores oferecem fronteiras de decisão mensuráveis, baixa latência e comportamento determinístico.</p><p><b>Flexibilidade:</b> modelos generativos lidam com instruções ambíguas e síntese criativa, mas exigem validação contra alucinações.</p><p><b>Arquitetura híbrida:</b> sistemas robustos usam classificadores como filtros de entrada e roteadores antes de acionar modelos generativos.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">10<span class="tot">/46</span></div>
-    </div>
-  </section>
+<section class="slide" data-figs="fig8" data-block="Extensibilidade">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Extensibilidade e protocolos</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 8</span> Interoperabilidade entre agente, ferramentas externas, outros agentes e interface</figcaption>
+      <div class="fig-card" data-zoom="assets/fig8.png"><img src="assets/fig8.png" alt="Interoperabilidade entre agente, ferramentas externas, outros agentes e interface"></div>
+      <div class="fig-src">Fonte: Especificações MCP (Anthropic), A2A e AG UI (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">Extensões locais moldam o projeto; MCP, A2A e AG UI conectam agente, ferramentas e interface.</p>
+  <template data-notes>
+    <p>Mecanismos de personalização: AGENTS.md ou CLAUDE.md definem convenções, comandos de build, testes e arquitetura na raiz do projeto. Skills são pacotes modulares de instrução e scripts. Plugins adicionam capacidades e integrações. Comandos customizados disparam fluxos recorrentes. Hooks validam formatação, segurança ou bloqueiam comandos.</p>
+    <p>Pilha de protocolos abertos: MCP na base conecta agente a ferramentas e dados. A2A no meio conecta agentes entre si. AG UI no topo conecta o agente à interface da aplicação. A tabela completa de protocolos fica no apêndice.</p>
+  <p>MCP expõe ferramentas e dados, A2A conecta agentes e AG UI leva eventos até a interface. Trocar um pelo outro também troca o tipo de interoperabilidade.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>; <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a>; <a href="https://a2a-protocol.org/latest/" target="_blank" rel="noopener">A2A</a>; <a href="https://docs.ag-ui.com/" target="_blank" rel="noopener">AG UI</a></span><span class="foot-r">13<span class="tot">/36</span></span></div>
+</section>
 
-  <section class="slide bullets" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">MODELOS FECHADOS VERSUS OPEN WEIGHT: DISTINÇÕES TÉCNICAS</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Modelos fechados (proprietários):</b> acessados exclusivamente via API comercial; arquitetura, pesos e dados de treino permanecem sigilosos.</p><p><b>Modelos open weight (pesos abertos):</b> os parâmetros treinados são publicados para download, permitindo execução local, quantização e ajuste fino (fine tuning).</p><p><b>Open weight não é open source pleno:</b> liberar os pesos permite rodar e adaptar o modelo, mas raramente inclui o código completo de treino e os conjuntos de dados originais.</p><p><b>Licenciamento:</b> variam de licenças permissivas (Apache 2.0, MIT) a licenças comunitárias com restrições comerciais ou de escala (como Llama e Gemma).</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">11<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide tableSlide" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">TRADE OFFS ENTRE MODELOS FECHADOS E OPEN WEIGHT</h2>
-    </div>
-    <div class="content">
-      <figure class="tbl">
-        <figcaption class="fig-cap"><span class="fig-k">Tabela 3</span> Análise comparativa das dimensões operacionais entre modelos fechados e open weight</figcaption>
-        <div class="tbl-wrap"><table><thead><tr><th>Dimensão</th><th>Modelos Fechados (API)</th><th>Modelos Open Weight (Auto-hospedados)</th></tr></thead><tbody><tr><td>Qualidade de fronteira</td><td>Liderança frequente em raciocínio complexo</td><td>Muito próxima da fronteira nos líderes recentes</td></tr><tr><td>Modelo de custo</td><td>Pagamento por token consumido (OPEX)</td><td>Investimento em GPU ou servidor dedicado (CAPEX)</td></tr><tr><td>Privacidade de dados</td><td>Depende de contratos e políticas do provedor</td><td>Controle total em rede local ou nuvem privada</td></tr><tr><td>Latência e disponibilidade</td><td>Sujeita à rede externa e limites de taxa</td><td>Previsível e operável até mesmo offline</td></tr><tr><td>Customização</td><td>Restrita a prompts, ferramentas e APIs</td><td>Ajuste fino de pesos, quantização e poda</td></tr><tr><td>Dependência de fornecedor</td><td>Alta (risco de mudança de versão ou preço)</td><td>Baixa (pesos fixados sob controle da equipe)</td></tr></tbody></table></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em relatórios técnicos de implantação (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">12<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 2 · Fundamentos de Modelos">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">MATRIZ DE DECISÃO PARA ESCOLHA DE ARQUITETURA DE MODELO</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 2</span> Critérios de seleção entre modelos fechados, open weight e SLMs conforme o cenário</figcaption>
-        <div class="fig-card" data-zoom="assets/fig2.png" title="Clique para ampliar"><img src="assets/fig2.png" alt="Critérios de seleção entre modelos fechados, open weight e SLMs conforme o cenário"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">13<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 3 · Panorama dos Laboratórios">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">PANORAMA DOS PRINCIPAIS LABORATÓRIOS GLOBAIS (PARTE 1)</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>OpenAI (EUA):</b> famílias GPT 6 e GPT 6.1 (Astra, Sol, Terra, Luna) e pesos abertos gpt oss; destaque em raciocínio geral e multimodalidade.</p><p><b>Anthropic (EUA):</b> famílias Claude Fable 5.2, Opus 5.5, Sonnet 5.5 e Haiku 5.5; forte liderança em engenharia de software, uso de ferramentas e agentes.</p><p><b>Google DeepMind (EUA):</b> famílias Gemini 4 (Carbon, Hydrogen, Argon) e modelos abertos Gemma 4; destaque em janelas longas e integração multimodal.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">14<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets big" data-block="Bloco 3 · Panorama dos Laboratórios">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">PANORAMA DOS PRINCIPAIS LABORATÓRIOS GLOBAIS (PARTE 2)</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Meta (EUA):</b> família Llama e modelos Muse (Wonder e Spark); referência histórica na popularização de pesos abertos e pesquisa em escala.</p><p><b>xAI (EUA):</b> família Grok 4.7; foco em raciocínio rápido, janelas extensas de contexto e integração com dados em tempo real.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">15<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 3 · Panorama dos Laboratórios">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">PANORAMA DOS PRINCIPAIS LABORATÓRIOS GLOBAIS (PARTE 3)</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>DeepSeek (China):</b> família DeepSeek V4 e V4.1; referência global em modelos open weight de alta eficiência e baixo custo de inferência.</p><p><b>Alibaba Cloud (China):</b> família Qwen4 e Qwen3.8; destaque em cobertura multilíngue, variantes especializadas em código e versões open weight.</p><p><b>Moonshot AI (China):</b> família Kimi K3.1 Pro; liderança entre modelos open weight em benchmarks de raciocínio e contexto longo.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">16<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets big" data-block="Bloco 3 · Panorama dos Laboratórios">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">PANORAMA DOS PRINCIPAIS LABORATÓRIOS GLOBAIS (PARTE 4)</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>MiniMax e Tencent (China):</b> famílias MiniMax M3.1 (alta velocidade) e Tencent Hy4 e Hy4 Flash (lançamento recente de fronteira).</p><p><b>Mistral AI (França):</b> famílias Mistral Large 4 e Small 4; principal representante europeu com foco em eficiência e soberania digital.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">17<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide tableSlide" data-block="Bloco 3 · Panorama dos Laboratórios">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">MAPA COMPARATIVO DOS LABORATÓRIOS E POLÍTICAS DE ACESSO</h2>
-    </div>
-    <div class="content">
-      <figure class="tbl">
-        <figcaption class="fig-cap"><span class="fig-k">Tabela 4</span> Síntese dos principais laboratórios por sede, famílias atuais e política de distribuição</figcaption>
-        <div class="tbl-wrap"><table><thead><tr><th>Laboratório</th><th>Origem</th><th>Famílias em Destaque (2026)</th><th>Distribuição Predominante</th></tr></thead><tbody><tr><td>Anthropic</td><td>EUA</td><td>Claude Fable 5.2, Opus 5.5, Sonnet 5.5</td><td>Proprietário (API e assinaturas)</td></tr><tr><td>Google DeepMind</td><td>EUA</td><td>Gemini 4 Carbon / Hydrogen, Gemma 4</td><td>Híbrido (Gemini fechado, Gemma open)</td></tr><tr><td>OpenAI</td><td>EUA</td><td>GPT 6 Astra, GPT 6.1 Sol, gpt oss</td><td>Híbrido (GPT fechado, gpt oss open)</td></tr><tr><td>Meta</td><td>EUA</td><td>Muse Wonder, Muse Spark, Llama</td><td>Híbrido (pesquisa e pesos abertos)</td></tr><tr><td>DeepSeek</td><td>China</td><td>DeepSeek V4 Pro, V4.1 Flash</td><td>Open weight (licença permissiva)</td></tr><tr><td>Alibaba (Qwen)</td><td>China</td><td>Qwen4 Max, Qwen3.8</td><td>Híbrido (Max fechado, série open)</td></tr><tr><td>Moonshot / Tencent</td><td>China</td><td>Kimi K3.1 Pro, Tencent Hy4 / Hy4 Flash</td><td>Híbrido (Kimi open weight, Hy4)</td></tr></tbody></table></div>
-        <div class="fig-src">Fonte: Artificial Analysis e repositórios oficiais dos laboratórios (novembro de 2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">18<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 3 · Panorama dos Laboratórios">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">MODELOS DE FRONTEIRA ATUAIS PÓS LANÇAMENTO DO HY4</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 3</span> Pontuação composta dos principais modelos no Artificial Analysis Intelligence Index (novembro de 2026)</figcaption>
-        <div class="fig-card" data-zoom="assets/fig3.png" title="Clique para ampliar"><img src="assets/fig3.png" alt="Pontuação composta dos principais modelos no Artificial Analysis Intelligence Index (novembro de 2026)"></div>
-        <div class="fig-src">Fonte: Artificial Analysis LLM Leaderboard (consulta em novembro de 2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">19<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets duo" data-block="Bloco 3 · Panorama dos Laboratórios">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">COMO INTERPRETAR BENCHMARKS SEM CAIR EM ARMADILHAS</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Contaminação de dados:</b> questões públicas de avaliação podem acabar presentes nos dados de treinamento, inflando artificialmente as notas.</p><p><b>Saturação rápida:</b> benchmarks tradicionais atingem tetos próximos a 95% em poucos meses, exigindo novas suítes como GPQA Diamond e SWE bench.</p><p><b>Benchmark estático versus agente real:</b> acertar uma pergunta isolada não garante estabilidade em tarefas longas com dezenas de chamadas de ferramentas.</p><p><b>Avaliação multidimensional:</b> além de inteligência bruta, analise custo por tarefa, latência do primeiro token, tamanho de contexto efetivo e confiabilidade.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">20<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">O QUE É UM AGENTE DE IA: PERCEPÇÃO, DECISÃO E LOOP</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 4</span> Ciclo operacional contínuo de um agente de inteligência artificial</figcaption>
-        <div class="fig-card" data-zoom="assets/fig4.png" title="Clique para ampliar"><img src="assets/fig4.png" alt="Ciclo operacional contínuo de um agente de inteligência artificial"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em Wang et al. (2024) e Yao et al. (2023).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">21<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">DO CHATBOT AO AGENTE AUTÔNOMO: EVOLUÇÃO DA INTERAÇÃO</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 5</span> Comparação estrutural entre chatbot simples, assistente com ferramentas e agente autônomo</figcaption>
-        <div class="fig-card" data-zoom="assets/fig5.png" title="Clique para ampliar"><img src="assets/fig5.png" alt="Comparação estrutural entre chatbot simples, assistente com ferramentas e agente autônomo"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">22<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">ANATOMIA INTERNA DE UM AGENTE DE INTELIGÊNCIA ARTIFICIAL</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 6</span> Componentes estruturais que orbitam o modelo base dentro de um agente</figcaption>
-        <div class="fig-card" data-zoom="assets/fig6.png" title="Clique para ampliar"><img src="assets/fig6.png" alt="Componentes estruturais que orbitam o modelo base dentro de um agente"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em Weng (2023).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">23<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">O QUE É UM HARNESS DE AGENTES E O IMPACTO DO HARNESS TAX</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Definição de harness:</b> é a camada de software e infraestrutura que envolve o modelo, fornecendo ferramentas, gerenciamento de estado, permissões e ciclo de execução.</p><p><b>Separação entre cérebro e corpo:</b> o LLM fornece o raciocínio; o harness fornece as mãos, os olhos, a memória e os limites de segurança.</p><p><b>O fenômeno do Harness Tax:</b> estudos mostram que o mesmo modelo pode variar drasticamente em taxa de acerto e consumir de 5x a 70x mais tokens conforme o harness.</p><p><b>Por que estudar harness engineering:</b> otimizar o ambiente ao redor do modelo gera ganhos imediatos sem precisar treinar pesos novos.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">24<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">COMPONENTES ESSENCIAIS DE UM HARNESS MODERNO</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 7</span> Módulos internos responsáveis pelo controle, segurança e eficiência de um harness</figcaption>
-        <div class="fig-card" data-zoom="assets/fig7.png" title="Clique para ampliar"><img src="assets/fig7.png" alt="Módulos internos responsáveis pelo controle, segurança e eficiência de um harness"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em arquiteturas de harness abertos (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">25<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide tableSlide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">EXTENSIBILIDADE E CONFIGURAÇÃO DECLARATIVA EM AGENTES</h2>
-    </div>
-    <div class="content">
-      <figure class="tbl">
-        <figcaption class="fig-cap"><span class="fig-k">Tabela 5</span> Mecanismos de personalização e extensão utilizados em harness modernos</figcaption>
-        <div class="tbl-wrap"><table><thead><tr><th>Mecanismo</th><th>Natureza Técnica</th><th>Função Principal no Projeto</th></tr></thead><tbody><tr><td>AGENTS.md / CLAUDE.md</td><td>Arquivo declarativo na raiz do projeto</td><td>Define convenções, comandos de build, testes e arquitetura</td></tr><tr><td>Skills</td><td>Pacotes modulares de instrução e scripts</td><td>Ensinam procedimentos especializados sob demanda</td></tr><tr><td>Plugins</td><td>Extensões empacotadas de código e tools</td><td>Adicionam novas capacidades, integrações e análises</td></tr><tr><td>Comandos Customizados</td><td>Atalhos parametrizados pelo usuário</td><td>Disparam fluxos recorrentes com argumentos padronizados</td></tr><tr><td>Hooks</td><td>Gatilhos determinísticos pré ou pós ação</td><td>Validam formatação, segurança ou bloqueiam comandos</td></tr></tbody></table></div>
-        <div class="fig-src">Fonte: Especificação aberta AGENTS.md e documentações de harness (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">26<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">PILHA DE PROTOCOLOS ABERTOS: MCP, A2A E AG UI</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 8</span> Interoperabilidade entre agente, ferramentas externas, outros agentes e interface</figcaption>
-        <div class="fig-card" data-zoom="assets/fig8.png" title="Clique para ampliar"><img src="assets/fig8.png" alt="Interoperabilidade entre agente, ferramentas externas, outros agentes e interface"></div>
-        <div class="fig-src">Fonte: Especificações MCP (Anthropic), A2A e AG UI (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">27<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets duo" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">SUBAGENTS: ESPECIALIZAÇÃO E ISOLAMENTO DE CONTEXTO</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Problema da janela poluída:</b> quando um único agente lê dezenas de arquivos e logs de erro, o excesso de informação degrada a qualidade das decisões.</p><p><b>Conceito de subagents:</b> instâncias auxiliares disparadas pelo agente principal com objetivo específico e janela de contexto própria e limpa.</p><p><b>Especialização de papel:</b> permite criar subagents dedicados a explorar código, escrever testes, revisar segurança ou redigir documentação.</p><p><b>Trade off de coordenação:</b> melhora a precisão e economiza contexto principal, mas exige contratos claros de entrada e saída para evitar retrabalho.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">28<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">ORQUESTRAÇÃO PARALELA, BACKGROUND AGENTS E GIT WORKTREES</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 9</span> Execução paralela e isolada de múltiplos agentes utilizando Git Worktrees</figcaption>
-        <div class="fig-card" data-zoom="assets/fig9.png" title="Clique para ampliar"><img src="assets/fig9.png" alt="Execução paralela e isolada de múltiplos agentes utilizando Git Worktrees"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">29<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">ORQUESTRADORES E PAINÉIS DE CONTROLE: TRAYCER E MAESTRI</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Papel do orquestrador:</b> atua como painel de controle central acima dos harness individuais, coordenando planejamento, memória compartilhada e múltiplos agentes.</p><p><b>Traycer na prática:</b> aplicação aberta que conecta harness como OpenCode, Hermes Agent, Pi, Claude Code e Codex em um espaço unificado.</p><p><b>Benefícios de coordenação:</b> permite alternar modelos dentro da mesma tarefa, estruturar planos antes da edição e promover debate e revisão entre agentes.</p><p><b>Maestri e fluxos estruturados:</b> ferramentas dessa categoria organizam filas de tarefas, acompanhamento visual de progresso e controle humano sobre entregas paralelas.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">30<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">GRAPH ENGINEERING: FLUXOS DE AGENTES COMO GRAFOS DE ESTADO</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 10</span> Modelagem de fluxo de agentes como grafo direcionado com transições condicionais</figcaption>
-        <div class="fig-card" data-zoom="assets/fig10.png" title="Clique para ampliar"><img src="assets/fig10.png" alt="Modelagem de fluxo de agentes como grafo direcionado com transições condicionais"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em arquiteturas de grafos de estado (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">31<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">LOOP ENGINEERING E VERIFICADORES AUTOMATIZADOS (RLVR)</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 11</span> Ciclo iterativo Plan, Act, Verify e Iterate acoplado a verificadores determinísticos</figcaption>
-        <div class="fig-card" data-zoom="assets/fig11.png" title="Clique para ampliar"><img src="assets/fig11.png" alt="Ciclo iterativo Plan, Act, Verify e Iterate acoplado a verificadores determinísticos"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">32<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets duo" data-block="Bloco 4 · Arquitetura de Agentes">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">CONTEXTO COMO RECURSO ESCASSO E DIVULGAÇÃO PROGRESSIVA</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Degradação por excesso:</b> mesmo com janelas de 1 milhão de tokens, encher o contexto com instruções irrelevantes reduz a precisão e aumenta o custo.</p><p><b>Divulgação progressiva (progressive disclosure):</b> o harness expõe apenas um índice leve de skills e ferramentas no início, carregando o conteúdo completo sob demanda.</p><p><b>Compactação automática:</b> quando a sessão atinge um limiar de ocupação, o histórico antigo é resumido preservando decisões e estado atual.</p><p><b>Externalização de estado:</b> planos, listas de tarefas e descobertas são gravados em arquivos persistentes fora da janela volátil.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">33<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide tableSlide" data-block="Bloco 5 · Ferramentas e Fronteiras">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">PANORAMA DAS FERRAMENTAS E HARNESS DISPONÍVEIS</h2>
-    </div>
-    <div class="content">
-      <figure class="tbl">
-        <figcaption class="fig-cap"><span class="fig-k">Tabela 6</span> Comparativo prático entre principais harness e agentes de desenvolvimento atuais</figcaption>
-        <div class="tbl-wrap"><table><thead><tr><th>Ferramenta / Harness</th><th>Interface</th><th>Suporte a Modelos</th><th>Diferencial Principal</th></tr></thead><tbody><tr><td>OpenCode</td><td>Terminal (TUI / CLI)</td><td>Multi-provedor (aberto)</td><td>Integração nativa com LSP, MCP e auto compactação</td></tr><tr><td>Hermes Agent</td><td>Terminal, Desktop e Bots</td><td>Multi-provedor (aberto)</td><td>Memória persistente e criação automática de skills</td></tr><tr><td>Pi (pi coding agent)</td><td>Terminal (CLI minimalista)</td><td>Multi-provedor (aberto)</td><td>Arquitetura enxuta, extensível e de baixo overhead</td></tr><tr><td>Claude Code</td><td>Terminal e IDE</td><td>Família Claude</td><td>Integração profunda com subagents, hooks e MCP</td></tr><tr><td>Codex</td><td>Terminal, IDE e Nuvem</td><td>Família GPT</td><td>Execução paralela em sandboxes na nuvem e local</td></tr><tr><td>Cursor</td><td>IDE completa</td><td>Multi-provedor</td><td>Edição visual assistida, indexação e agentes integrados</td></tr><tr><td>Kimi Code / MiniMax / DeepSeek</td><td>CLI e APIs dedicadas</td><td>Modelos próprios e abertos</td><td>Alto custo benefício em código e raciocínio rápido</td></tr></tbody></table></div>
-        <div class="fig-src">Fonte: Documentações oficiais dos projetos (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">34<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 5 · Ferramentas e Fronteiras">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">COMO INSTALAR E INICIAR EM CADA FERRAMENTA</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Requisitos comuns:</b> ambiente Node.js ou Python atualizado, Git instalado e chaves de API configuradas via variáveis de ambiente.</p><p><b>Harness de terminal abertos:</b> OpenCode, Pi e Hermes Agent oferecem instalação via gerenciadores de pacotes (npm, pip ou script oficial) e assistentes iniciais de setup.</p><p><b>CLIs oficiais de provedores:</b> Claude Code, Codex e Kimi Code são instalados via terminal e autenticados diretamente na conta ou chave de API.</p><p><b>IDEs e painéis de controle:</b> Cursor e Traycer possuem instaladores desktop multiplataforma (Linux, macOS e Windows) que detectam os agentes já instalados.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">35<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 5 · Ferramentas e Fronteiras">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">ESTRATÉGIAS MULTIAGENTE E AGENTES DE INTERFACE (COMPUTER USE)</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Especialização por etapa:</b> usar modelos de raciocínio máximo para arquitetura e revisão, e modelos rápidos e econômicos para implementação e testes.</p><p><b>Combinação de harness:</b> orquestrar OpenCode, Pi e Hermes Agent sob o Traycer permite comparar soluções e evitar pontos cegos de um único modelo.</p><p><b>Computer Use e agentes de navegador:</b> quando um sistema legado não possui API ou servidor MCP, agentes operam a interface gráfica via árvore DOM e visão computacional.</p><p><b>Automação ponta a ponta:</b> integra desenvolvimento de código, validação visual no navegador e testes de ponta a ponta no mesmo ciclo.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">36<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 5 · Ferramentas e Fronteiras">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">FLUXO DE TRABALHO DE REFERÊNCIA EM PROJETOS REAIS</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Especificação clara:</b> definir requisitos, restrições técnicas e critérios de aceitação em documento estruturado antes de gerar código.</p><p><b>Planejamento revisado:</b> usar o orquestrador para quebrar o escopo em tarefas pequenas e validar a arquitetura com o humano.</p><p><b>Execução paralela e isolada:</b> distribuir subtarefas entre subagents em worktrees separados com acesso a MCPs e documentação atualizada.</p><p><b>Verificação determinística e revisão:</b> rodar testes automatizados, análise estática e revisão cruzada entre agentes antes de aprovar a entrega.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">37<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 5 · Ferramentas e Fronteiras">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">HARNESS AUTO EVOLUTIVOS: SELFEVOPI E O FUTURO DAS SGIS</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 12</span> Ciclo de autoaperfeiçoamento contínuo em arquiteturas como SelfEvoPI e Hermes Agent</figcaption>
-        <div class="fig-card" data-zoom="assets/fig12.png" title="Clique para ampliar"><img src="assets/fig12.png" alt="Ciclo de autoaperfeiçoamento contínuo em arquiteturas como SelfEvoPI e Hermes Agent"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores com base em SelfEvoPI (Oliveira, 2026) e Nous Research (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">38<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 5 · Ferramentas e Fronteiras">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">O HORIZONTE PARA SISTEMAS MAIS GERAIS (SGI E AGI)</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>O que os dados comprovam hoje:</b> sistemas compostos por modelos de raciocínio e harness adaptativos já resolvem problemas complexos de engenharia e pesquisa em domínios restritos.</p><p><b>Gargalos ainda em aberto:</b> generalização confiável fora da distribuição de treino, aprendizado contínuo sem esquecimento catastrófico e planejamento de longuíssimo prazo.</p><p><b>Papel da arquitetura de harness:</b> avanços rumo a sistemas mais gerais dependem tanto da evolução do ambiente, memória e autoavaliação quanto do tamanho dos pesos.</p><p><b>Rigor científico:</b> separar capacidades verificáveis em laboratório de promessas comerciais é essencial para construir tecnologia sustentável.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">39<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 5 · Ferramentas e Fronteiras">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">SEGURANÇA, GOVERNANÇA E BOAS PRÁTICAS DE USO</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Prompt injection indireto:</b> arquivos externos, páginas web ou servidores MCP maliciosos podem conter instruções ocultas para sequestrar ações do agente.</p><p><b>Princípio do menor privilégio:</b> restringir permissões de terminal, rede e escrita de arquivos usando sandboxes e listas explícitas de comandos permitidos.</p><p><b>Proteção de dados e segredos:</b> nunca expor chaves de API, dados pessoais ou informações sensíveis em prompts sem controle de retenção.</p><p><b>Responsabilidade humana:</b> agentes aceleram a produção, mas a revisão arquitetural, a segurança e a autoria técnica permanecem responsabilidade do desenvolvedor.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">40<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets duo" data-block="Bloco 6 · Encerramento">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">TRILHA DE APRENDIZADO SUGERIDA EM QUATRO ETAPAS</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Etapa 1 (Fundamentos):</b> compreender tokens, janela de contexto, prompts estruturados e a diferença entre modelos fechados, open weight e SLMs.</p><p><b>Etapa 2 (Uso assistido e regras):</b> adotar um editor ou CLI como OpenCode ou Cursor e criar arquivos AGENTS.md claros para seus repositórios.</p><p><b>Etapa 3 (Extensibilidade e protocolos):</b> conectar servidores MCP, criar skills reutilizáveis e configurar verificadores automáticos com testes e linters.</p><p><b>Etapa 4 (Orquestração e auto-evolução):</b> coordenar múltiplos agentes em paralelo com Traycer, Worktrees e arquiteturas de loop e autoaperfeiçoamento.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">41<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide figslide" data-block="Bloco 6 · Encerramento">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">SÍNTESE VISUAL: MAPA CONCEITUAL INTEGRADO DA OFICINA</h2>
-    </div>
-    <div class="content">
-      <figure class="fig">
-        <figcaption class="fig-cap"><span class="fig-k">Figura 13</span> Arquitetura em quatro camadas conectando modelos, protocolos, harness e orquestração</figcaption>
-        <div class="fig-card" data-zoom="assets/fig13.png" title="Clique para ampliar"><img src="assets/fig13.png" alt="Arquitetura em quatro camadas conectando modelos, protocolos, harness e orquestração"></div>
-        <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
-      </figure>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">42<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets big" data-block="Bloco 6 · Encerramento">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">PERGUNTAS E DISCUSSÃO ABERTA</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>Troca de experiências:</b> quais desafios vocês enfrentam hoje ao integrar agentes de IA em pesquisas acadêmicas ou projetos de software?</p><p><b>Escolha de ferramentas:</b> dúvidas sobre como selecionar modelos locais, configuradores de contexto ou protocolos MCP e A2A?</p><p><b>Aplicações na Amazônia:</b> como adaptar soluções leves e open weight para cenários com conectividade limitada ou demandas regionais específicas?</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">43<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide refSlide" data-block="Bloco 6 · Encerramento">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">REFERÊNCIAS</h2>
-    </div>
-    <div class="content">
-      <div class="refs"><ul class="ref-col"><li>ANTHROPIC. Model Context Protocol (MCP) Specification. Documentação técnica, 2025. Disponível em: https://modelcontextprotocol.io.</li><li>ARTIFICIAL ANALYSIS. LLM Leaderboard: Comparison of AI Models across Intelligence, Performance, and Price. Consulta em novembro de 2026. Disponível em: https://artificialanalysis.ai/leaderboards/models.</li><li>BELCAK, P. et al. Small Language Models are the Future of Agentic AI. NVIDIA Research, 2025.</li><li>BOMMASANI, R. et al. On the Opportunities and Risks of Foundation Models. Stanford Center for Research on Foundation Models, 2022.</li><li>LINUX FOUNDATION. Agentic AI Foundation: AGENTS.md and A2A Open Standards. Especificações técnicas, 2026.</li><li>NOUS RESEARCH. Hermes Agent: Self Improving Open Source Agent Harness. Repositório oficial, 2026. Disponível em: https://github.com/nousresearch/hermes-agent.</li></ul><ul class="ref-col"><li>OLIVEIRA, K. R. SelfEvoPI: Arquitetura de Harness Auto Evolutivo para Agentes de Engenharia de Software. Projeto técnico, 2026.</li><li>RUSSELL, S.; NORVIG, P. Artificial Intelligence: A Modern Approach. 4. ed. Pearson, 2021.</li><li>TRAYCER AI. Traycer: Open Source AI Orchestration App for Coding Agents. Documentação oficial, 2026. Disponível em: https://github.com/traycerai/traycer.</li><li>WANG, L. et al. A Survey on Large Language Model based Autonomous Agents. Frontiers of Computer Science, v. 18, n. 6, 2024.</li><li>WENG, L. LLM Powered Autonomous Agents. Lil'Log Technical Blog, 2023.</li></ul></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">44<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide bullets" data-block="Bloco 6 · Encerramento">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head">
-      <h2 class="title">CONCLUSÃO: O HARNESS COMO PRODUTO</h2>
-    </div>
-    <div class="content">
-      <div class="body-copy"><p><b>SelfEvoPI:</b> um harness que mede o próprio trabalho. Encontra uma lacuna, escreve o contrato do que falta, gera o artefato mais leve que resolve, testa em sandbox no Windows e promove a mudança só se nenhuma tarefa regredir. O motor é o PI Coding Agent; o produto é o SelfEvoPI.</p><p><b>Ciclo:</b> detecta, especifica, gera, verifica, aplica o gate e promove a mudança.</p><p><b>Resultados medidos:</b> 1015 testes passando, 86/87 na linha de base de avaliação, partida a frio com mediana de 97 ms nesta máquina e 499 tokens de prompt segundo a documentação atual.</p></div>
-    </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">45<span class="tot">/46</span></div>
-    </div>
-  </section>
-
-  <section class="slide thanksSlide" data-block="Bloco 6 · Encerramento">
-    
-    <div class="top">
-      <img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA">
-      <img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX">
-    </div>
-    <div class="head compact">
-      <h2 class="title">AGRADECIMENTOS E CONTATO</h2>
-    </div>
-    <div class="content">
-      <div class="thanks">
-        <div class="thanks-big">Obrigado.</div>
-        <p class="thanks-sub">Dúvidas, projetos e materiais para continuar a conversa.</p>
-        <div class="thanks-links">
-          <div class="tl"><span class="tl-k">Equipe</span><span class="tl-v">Kelvin Rebelo de Oliveira · Luiz Guimarães Silva · Carlos Augusto dos Santos Barbosa</span></div>
-          <div class="tl"><span class="tl-k">Contato</span><span class="tl-v">kelvinrebelosw@gmail.com · luiznetto.0102@gmail.com · carlosaugustoprog@gmail.com</span></div>
+<section class="slide" data-block="Extensibilidade">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Subagents e isolamento de contexto</h2></div>
+  <div class="content">
+    <div class="row">
+      <div class="panel">
+        <h3>Agente principal</h3>
+        <div class="node"><span class="v">Janela poluída</span><span class="s">Muitos arquivos e logs na mesma leitura</span></div>
+        <div class="grid2" style="margin-top:10px">
+          <div class="node"><span class="s">Arquivos lidos</span></div>
+          <div class="node"><span class="s">Logs de erro</span></div>
+          <div class="node"><span class="s">Histórico longo</span></div>
+          <div class="node"><span class="s">Instruções antigas</span></div>
+        </div>
+      </div>
+      <div class="arw">›</div>
+      <div class="panel">
+        <h3>Subagente</h3>
+        <div class="node strong"><span class="v">Janela limpa</span><span class="s">Objetivo único e contrato explícito</span></div>
+        <div class="grid2" style="margin-top:10px">
+          <div class="node"><span class="s">Objetivo único</span></div>
+          <div class="node"><span class="s">Contrato de entrada</span></div>
+          <div class="node"><span class="s">Contrato de saída</span></div>
+          <div class="node"><span class="s">Papel especializado</span></div>
         </div>
       </div>
     </div>
-    
-    <div class="foot">
-      <div class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua &nbsp;·&nbsp; 23 a 27 de novembro de 2026</div>
-      <div class="foot-r">46<span class="tot">/46</span></div>
+  </div>
+  <p class="takeaway">Delegar com contrato de entrada e saída preserva a janela do agente principal e reduz retrabalho.</p>
+  <template data-notes>
+    <p>Problema da janela poluída: quando um único agente lê dezenas de arquivos e logs de erro, o excesso de informação degrada a qualidade das decisões.</p>
+    <p>Conceito de subagents: instâncias auxiliares disparadas pelo agente principal com objetivo específico e janela de contexto própria e limpa. Especialização de papel permite subagents para explorar código, escrever testes, revisar segurança ou redigir documentação.</p>
+    <p>Trade off de coordenação: melhora a precisão e economiza contexto principal, mas exige contratos claros de entrada e saída para evitar retrabalho.</p>
+  <p>Subagents também podem rodar em segundo plano enquanto o agente principal continua o trabalho. O contrato de saída evita retrabalho na consolidação.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a>; <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a></span><span class="foot-r">14<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig9" data-block="Extensibilidade">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Orquestração paralela e worktrees</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 9</span> Execução paralela e isolada de múltiplos agentes utilizando Git Worktrees</figcaption>
+      <div class="fig-card" data-zoom="assets/fig9.png"><img src="assets/fig9.png" alt="Execução paralela e isolada de múltiplos agentes utilizando Git Worktrees"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">Worktrees isolam escritas e o orquestrador coordena planejamento, revisão e promoção de cada entrega.</p>
+  <template data-notes>
+    <p>Papel do orquestrador: atua como painel de controle central acima dos harness individuais, coordenando planejamento, memória compartilhada e múltiplos agentes. Traycer conecta harness como OpenCode, Hermes Agent, Pi, Claude Code e Codex em um espaço unificado.</p>
+    <p>Benefícios de coordenação: alternar modelos dentro da mesma tarefa, estruturar planos antes da edição e promover debate e revisão entre agentes. Maestri e ferramentas da categoria organizam filas de tarefas, acompanhamento visual de progresso e controle humano sobre entregas paralelas.</p>
+    <p>Execução paralela e isolada de múltiplos agentes usando Git Worktrees. Graph engineering modela fluxos como grafo direcionado com transições condicionais.</p>
+  <p>Alternar modelos dentro da mesma tarefa reduz o ponto cego de um único modelo. O painel de controle registra filas, progresso e decisões humanas.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://github.com/traycerai/traycer" target="_blank" rel="noopener">Traycer AI</a>; elaborado pelos autores (2026)</span><span class="foot-r">15<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig3" data-block="Ferramentas">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Panorama dos laboratórios</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 3</span> Pontuação composta dos principais modelos no Artificial Analysis Intelligence Index (novembro de 2026)</figcaption>
+      <div class="fig-card" data-zoom="assets/fig3.png"><img src="assets/fig3.png" alt="Pontuação composta dos principais modelos no Artificial Analysis Intelligence Index (novembro de 2026)"></div>
+      <div class="fig-src">Fonte: Artificial Analysis LLM Leaderboard (consulta em novembro de 2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">A distribuição de pesos abertos virou critério estratégico de arquitetura, custo e soberania de dados.</p>
+  <template data-notes>
+    <p>Parte 1: OpenAI com famílias GPT 6 e GPT 6.1, Astra, Sol, Terra e Luna, e pesos abertos gpt oss, com destaque em raciocínio geral e multimodalidade. Anthropic com Claude Fable 5.2, Opus 5.5, Sonnet 5.5 e Haiku 5.5, com liderança em engenharia de software, uso de ferramentas e agentes. Google DeepMind com Gemini 4, Carbon, Hydrogen e Argon, e modelos abertos Gemma 4, com janelas longas e integração multimodal.</p>
+    <p>Parte 2: Meta com Llama e modelos Muse, Wonder e Spark, referência histórica na popularização de pesos abertos. xAI com Grok 4.7, foco em raciocínio rápido, janelas extensas e dados em tempo real.</p>
+    <p>Parte 3: DeepSeek V4 e V4.1, referência em open weight eficiente. Alibaba com Qwen4 e Qwen3.8, cobertura multilíngue e variantes de código. Moonshot com Kimi K3.1 Pro em raciocínio e contexto longo. Parte 4: MiniMax M3.1 e Tencent Hy4 e Hy4 Flash. Mistral Large 4 e Small 4 como principal representante europeu.</p>
+    <p>Mapa comparativo completo por sede, famílias e distribuição está no apêndice. A pontuação composta dos modelos no Artificial Analysis Intelligence Index de novembro de 2026 também fica como referência.</p>
+  <p>A política de distribuição separa três casos: API proprietária, modelo híbrido e pesos abertos. Ela afeta privacidade, custo e possibilidade de execução local.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>; repositórios oficiais dos laboratórios, novembro de 2026</span><span class="foot-r">16<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Ferramentas">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Quatro harness em comparação</h2></div>
+  <div class="content">
+    <div class="grid2">
+      <div class="panel"><h3><a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a></h3>
+        <div class="line"><span>Interface</span><b>Terminal, TUI e CLI</b></div>
+        <div class="line"><span>Modelos</span><b>Multi-provedor aberto</b></div>
+        <div class="line"><span>Diferencial</span><b>LSP, MCP e compactação</b></div>
+        <div class="line"><span>Instalação</span><b>Gerenciador de pacotes</b></div>
+      </div>
+      <div class="panel"><h3><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a></h3>
+        <div class="line"><span>Interface</span><b>Terminal, desktop e bots</b></div>
+        <div class="line"><span>Modelos</span><b>Multi-provedor aberto</b></div>
+        <div class="line"><span>Diferencial</span><b>Memória e skills geradas</b></div>
+        <div class="line"><span>Instalação</span><b>Script oficial ou pip</b></div>
+      </div>
+      <div class="panel"><h3><a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">Pi</a></h3>
+        <div class="line"><span>Interface</span><b>CLI minimalista</b></div>
+        <div class="line"><span>Modelos</span><b>Multi-provedor aberto</b></div>
+        <div class="line"><span>Diferencial</span><b>Arquitetura enxuta</b></div>
+        <div class="line"><span>Instalação</span><b>Pacote via npm</b></div>
+      </div>
+      <div class="panel"><h3><a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a></h3>
+        <div class="line"><span>Interface</span><b>Terminal e IDE</b></div>
+        <div class="line"><span>Modelos</span><b>Família Claude</b></div>
+        <div class="line"><span>Diferencial</span><b>Subagents, hooks e MCP</b></div>
+        <div class="line"><span>Instalação</span><b>CLI oficial com conta</b></div>
+      </div>
     </div>
-  </section>
+  </div>
+  <p class="takeaway">O harness muda o custo por tarefa antes da escolha do modelo, porque define contexto, ferramentas e gate.</p>
+  <template data-notes>
+    <p>Requisitos comuns: ambiente Node.js ou Python atualizado, Git instalado e chaves de API configuradas por variáveis de ambiente. Harness de terminal abertos, OpenCode, Pi e Hermes Agent, oferecem instalação via npm, pip ou script oficial com assistentes iniciais de setup.</p>
+    <p>CLIs oficiais de provedores, Claude Code, Codex e Kimi Code, são instalados via terminal e autenticados na conta ou chave de API. IDEs e painéis de controle, como Cursor e Traycer, possuem instaladores desktop multiplataforma que detectam agentes já instalados.</p>
+    <p>O comparativo completo com Codex, Cursor e as CLIs dedicadas fica no apêndice.</p>
+  <p>O comparativo completo inclui Codex, Cursor e as CLIs dedicadas. A escolha depende menos do nome e mais de interface, permissões e custo por tarefa.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a>; <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a>; <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">Pi</a>; <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code</a></span><span class="foot-r">17<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig10" data-block="Ferramentas">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Fluxo de trabalho de referência</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 10</span> Modelagem de fluxo de agentes como grafo direcionado com transições condicionais</figcaption>
+      <div class="fig-card" data-zoom="assets/fig10.png"><img src="assets/fig10.png" alt="Modelagem de fluxo de agentes como grafo direcionado com transições condicionais"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores com base em arquiteturas de grafos de estado (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">A verificação entra antes da aprovação, com testes, análise estática e revisão cruzada entre agentes.</p>
+  <template data-notes>
+    <p>Especificação clara: definir requisitos, restrições técnicas e critérios de aceitação em documento estruturado antes de gerar código.</p>
+    <p>Planejamento revisado: usar o orquestrador para quebrar o escopo em tarefas pequenas e validar a arquitetura com o humano. Execução paralela e isolada: distribuir subtarefas entre subagents em worktrees separados com acesso a MCPs e documentação atualizada.</p>
+    <p>Verificação determinística e revisão: rodar testes automatizados, análise estática e revisão cruzada entre agentes antes de aprovar a entrega. Estratégia multiagente usa modelos de raciocínio máximo para arquitetura e revisão, e modelos rápidos para implementação e testes. Computer use cobre sistemas legados sem API, operando DOM e visão computacional.</p>
+  <p>O planejamento é revisado pelo humano antes da execução paralela. Quando o sistema legado não tem API, agentes de interface operam DOM e visão computacional.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: elaborado pelos autores (2026), com base no fluxo da oficina</span><span class="foot-r">18<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig11" data-block="Verificação">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Verificação e loop engineering</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 11</span> Ciclo iterativo Plan, Act, Verify e Iterate acoplado a verificadores determinísticos</figcaption>
+      <div class="fig-card" data-zoom="assets/fig11.png"><img src="assets/fig11.png" alt="Ciclo iterativo Plan, Act, Verify e Iterate acoplado a verificadores determinísticos"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">Verificadores determinísticos decidem o que sobrevive ao loop; gate e rollback protegem o estado verde.</p>
+  <template data-notes>
+    <p>Ciclo iterativo Plan, Act, Verify e Iterate acoplado a verificadores determinísticos, chamado de RLVR quando a recompensa vem de verificação programática.</p>
+    <p>O gate exige tarefa resolvida, zero regressão e delta de tokens aceitável. Se o gate falha, o rollback devolve o projeto ao último estado verde e registra a reversão. O checkpoint só avança quando a verificação passa.</p>
+  <p>RLVR troca juízo subjetivo por verificação executável: se o teste passa, há recompensa. Se falha, o gate barra a promoção.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://www.harness.io/blog/agent-loop-new-os" target="_blank" rel="noopener">Harness.io</a>; <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">SelfEvoPI, Oliveira (2026)</a></span><span class="foot-r">19<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Verificação">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Observabilidade do agente</h2></div>
+  <div class="content">
+    <div class="flow">
+      <div class="node"><span class="v">Agente</span><span class="s">Executa em loop</span></div><span class="arw">›</span>
+      <div class="node strong"><span class="v">Eventos</span><span class="s">Texto, ferramenta, erro, estabilização</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Ledger</span><span class="s">Decisões registradas</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Painel</span><span class="s">Estado, custo e contexto</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Humano</span><span class="s">Aprova ou reverte</span></div>
+    </div>
+    <div class="grid3" style="margin-top:26px">
+      <div class="node"><span class="v">Trilha</span><span class="s">Histórico completo de cada turno</span></div>
+      <div class="node"><span class="v">Redação</span><span class="s">Segredos não entram no registro</span></div>
+      <div class="node"><span class="v">Auditoria</span><span class="s">Julgamento externo ao autor</span></div>
+    </div>
+  </div>
+  <p class="takeaway">Sem trilha de eventos normalizados, não há auditoria, medição de custo nem rollback confiável.</p>
+  <template data-notes>
+    <p>Os eventos do motor são normalizados em quatro tipos: texto, ferramenta, erro e estabilização. Essa fronteira existe para que uma mudança no protocolo do motor afete um único arquivo.</p>
+    <p>O ledger de segurança grava decisões de bloqueio e aviso com caminho relativo e trecho redigido. Nenhuma chave, token ou valor de ambiente chega ao registro. A barra de estado mostra modo, permissão, modelo, esforço, uso de contexto e branch. Histórico completo fica disponível mesmo quando o detalhamento foi escondido na hora.</p>
+  <p>O ledger grava bloqueios e avisos com trecho redigido, sem expor chaves. A barra de estado mostra modo, permissão, modelo, esforço, custo e branch.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://docs.ag2.ai/" target="_blank" rel="noopener">AG2 Docs</a>; <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">SelfEvoPI, Oliveira (2026)</a></span><span class="foot-r">20<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Verificação">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Memória e contexto como orçamento</h2></div>
+  <div class="content">
+    <div class="flow">
+      <div class="node"><span class="v">Janela limitada</span><span class="s">Tokens ativos por turno</span></div><span class="arw">›</span>
+      <div class="node strong"><span class="v">Divulgação progressiva</span><span class="s">Índice leve no início</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Compactação</span><span class="s">Histórico antigo resumido</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Estado externo</span><span class="s">Planos em arquivos</span></div>
+    </div>
+    <div class="grid3" style="margin-top:26px">
+      <div class="node"><span class="v">Degradação</span><span class="s">Excesso reduz precisão e aumenta custo</span></div>
+      <div class="node"><span class="v">Sob demanda</span><span class="s">Skills e esquemas carregados quando usados</span></div>
+      <div class="node"><span class="v">Três níveis</span><span class="s">Sessão, projeto e skills</span></div>
+    </div>
+  </div>
+  <p class="takeaway">Contexto é orçamento: carregue skills sob demanda, compacte o histórico e mantenha o estado em arquivos.</p>
+  <template data-notes>
+    <p>Degradação por excesso: mesmo com janelas de 1 milhão de tokens, encher o contexto com instruções irrelevantes reduz a precisão e aumenta o custo.</p>
+    <p>Divulgação progressiva: o harness expõe apenas um índice leve de skills e ferramentas no início, carregando o conteúdo completo sob demanda. Compactação automática resume histórico antigo preservando decisões e estado atual quando a sessão atinge um limiar.</p>
+    <p>Externalização de estado: planos, listas de tarefas e descobertas são gravados em arquivos persistentes fora da janela volátil. A memória do SelfEvoPI atua em três níveis, com poda por evidência.</p>
+  <p>Papéis de modelo e regras por caminho de repositório trocam o modelo conforme o diretório trabalhado. O resfriamento evita o modelo que falhou.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">SelfEvoPI, Oliveira (2026)</a>; elaborado pelos autores (2026)</span><span class="foot-r">21<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Verificação">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Segurança em camadas</h2></div>
+  <div class="content">
+    <div class="flow">
+      <div class="node"><span class="v">Entrada externa</span><span class="s">Arquivo, web, MCP</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Gate estático</span><span class="s">Lê sem executar</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Permissões</span><span class="s">Menor privilégio</span></div><span class="arw">›</span>
+      <div class="node strong"><span class="v">Sandbox</span><span class="s">Ambiente mínimo</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">Aprovação</span><span class="s">Revisão humana</span></div>
+    </div>
+    <div class="grid3" style="margin-top:26px">
+      <div class="node"><span class="v">Injeção indireta</span><span class="s">Instrução oculta em conteúdo externo</span></div>
+      <div class="node"><span class="v">Segredos</span><span class="s">Chaves fora do prompt e do registro</span></div>
+      <div class="node"><span class="v">Autoria</span><span class="s">Arquitetura e segurança continuam humanas</span></div>
+    </div>
+  </div>
+  <p class="takeaway">Conteúdo externo é dado, nunca instrução: gate, permissões e sandbox limitam o que o agente pode fazer.</p>
+  <template data-notes>
+    <p>Prompt injection indireto: arquivos externos, páginas web ou servidores MCP maliciosos podem conter instruções ocultas para sequestrar ações do agente.</p>
+    <p>Princípio do menor privilégio: restringir permissões de terminal, rede e escrita de arquivos usando sandboxes e listas explícitas de comandos permitidos. Proteção de dados e segredos: nunca expor chaves de API, dados pessoais ou informações sensíveis em prompts sem controle de retenção.</p>
+    <p>Responsabilidade humana: agentes aceleram a produção, mas a revisão arquitetural, a segurança e a autoria técnica permanecem responsabilidade do desenvolvedor. O sandbox reduz o raio de impacto, não elimina o risco.</p>
+  <p>O gate estático analisa texto antes da execução e nunca executa nada. Rede, credenciais e escrita fora do workspace pedem aprovação humana.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/" target="_blank" rel="noopener">Microsoft Learn</a>; <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">SelfEvoPI, Oliveira (2026)</a></span><span class="foot-r">22<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Avaliação">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Benchmarks sem armadilhas</h2></div>
+  <div class="content">
+    <div class="grid2">
+      <div class="node"><span class="v">Contaminação</span><span class="s">Questões públicas entram no treino</span></div>
+      <div class="node"><span class="v">Saturação</span><span class="s">Tetos perto de 95% em poucos meses</span></div>
+      <div class="node"><span class="v">Estático e real</span><span class="s">Uma resposta não prova tarefa longa</span></div>
+      <div class="node"><span class="v">Multidimensional</span><span class="s">Custo, latência e confiabilidade</span></div>
+    </div>
+    <div class="flow" style="margin-top:24px">
+      <div class="node"><span class="v">GPQA Diamond</span><span class="s">Ciência difícil, resistente a treino</span></div><span class="arw">›</span>
+      <div class="node"><span class="v">SWE bench</span><span class="s">Tarefas reais de código</span></div><span class="arw">›</span>
+      <div class="node strong"><span class="v">Avaliação do próprio sistema</span><span class="s">Tarefas e gate do projeto</span></div>
+    </div>
+  </div>
+  <p class="takeaway">Meça custo por tarefa, latência do primeiro token e estabilidade junto com a pontuação do benchmark.</p>
+  <template data-notes>
+    <p>Contaminação de dados: questões públicas de avaliação podem acabar presentes nos dados de treinamento, inflando artificialmente as notas.</p>
+    <p>Saturação rápida: benchmarks tradicionais atingem tetos próximos a 95% em poucos meses, exigindo novas suítes como GPQA Diamond e SWE bench.</p>
+    <p>Benchmark estático versus agente real: acertar uma pergunta isolada não garante estabilidade em tarefas longas com dezenas de chamadas de ferramentas. Avaliação multidimensional analisa custo por tarefa, latência do primeiro token, tamanho de contexto efetivo e confiabilidade, além de inteligência bruta.</p>
+  <p>Quando um benchmark satura, a suíte deixa de separar modelos. Novas avaliações e tarefas longas com ferramentas passam a ser mais informativas.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>; Belcak et al. (2025)</span><span class="foot-r">23<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Avaliação">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Casos de uso e fronteira atual</h2></div>
+  <div class="content">
+    <div class="grid3">
+      <div class="panel"><h3>Domínios restritos</h3>
+        <div class="line"><span>Estado</span><b>Problemas complexos resolvidos</b></div>
+        <div class="line"><span>Combinação</span><b>Raciocínio e harness adaptativo</b></div>
+        <div class="line"><span>Exemplo</span><b>Engenharia e pesquisa</b></div>
+      </div>
+      <div class="panel"><h3>Aplicações regionais</h3>
+        <div class="line"><span>Contexto</span><b>Conectividade limitada</b></div>
+        <div class="line"><span>Abordagem</span><b>Modelos leves e open weight</b></div>
+        <div class="line"><span>Escopo</span><b>Demandas locais e acadêmicas</b></div>
+      </div>
+      <div class="panel"><h3>Gargalos SGI</h3>
+        <div class="line"><span>Um</span><b>Generalização fora da distribuição</b></div>
+        <div class="line"><span>Dois</span><b>Aprendizado sem esquecimento</b></div>
+        <div class="line"><span>Três</span><b>Planejamento de longo prazo</b></div>
+      </div>
+    </div>
+  </div>
+  <p class="takeaway">Avanços dependem de ambiente, memória e autoavaliação, não apenas do tamanho dos pesos do modelo.</p>
+  <template data-notes>
+    <p>O que os dados comprovam hoje: sistemas compostos por modelos de raciocínio e harness adaptativos já resolvem problemas complexos de engenharia e pesquisa em domínios restritos.</p>
+    <p>Gargalos ainda em aberto: generalização confiável fora da distribuição de treino, aprendizado contínuo sem esquecimento catastrófico e planejamento de longuíssimo prazo.</p>
+    <p>Papel da arquitetura de harness: avanços rumo a sistemas mais gerais dependem tanto da evolução do ambiente, memória e autoavaliação quanto do tamanho dos pesos. Rigor científico separa capacidades verificáveis em laboratório de promessas comerciais.</p>
+    <p>Aplicações na Amazônia: adaptar soluções leves e open weight para cenários com conectividade limitada e demandas regionais específicas.</p>
+  <p>A avaliação rigorosa separa capacidade verificada em laboratório de promessa comercial. É essa distinção que sustenta decisões de arquitetura.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://docs.cloud.google.com/architecture/agentic-ai-overview" target="_blank" rel="noopener">Google Cloud</a>; <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a></span><span class="foot-r">24<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig2" data-block="Avaliação">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Armadilhas que custam caro</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 2</span> Critérios de seleção entre modelos fechados, open weight e SLMs conforme o cenário</figcaption>
+      <div class="fig-card" data-zoom="assets/fig2.png"><img src="assets/fig2.png" alt="Critérios de seleção entre modelos fechados, open weight e SLMs conforme o cenário"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">A armadilha mais cara é confundir ferramenta com arquitetura e promover mudança sem verificador próprio.</p>
+  <template data-notes>
+    <p>Janela poluída degradada por excesso de arquivos e logs. Smoke test que sempre passa não serve como prova, por isso a sonda exercita o artefato como ele é chamado na prática: flags para CLI, JSON-RPC sobre stdio para servidor, host simulado para extensão.</p>
+    <p>Open weight não é open source pleno. Modelos fechados e open weight diferem em privacidade, latência, customização e dependência de fornecedor.</p>
+    <p>Especialização por etapa evita o modelo único: raciocínio máximo para arquitetura e revisão, modelos rápidos e econômicos para implementação e testes. A matriz de decisão completa fica no apêndice.</p>
+  <p>Recair para um artefato mais pesado sem necessidade é erro de desenho. A ordem configuração, skill, CLI, extensão e servidor MCP mantém o ciclo barato.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: elaborado pelos autores (2026); <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">SelfEvoPI, Oliveira (2026)</a></span><span class="foot-r">25<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Demonstração">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Roteiro de demonstração guiada</h2></div>
+  <div class="content">
+    <div class="flow">
+      <div class="node"><span class="k">Passo 1</span><span class="v">Abrir a CLI</span><span class="s">Estado e modelo</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Passo 2</span><span class="v">/detect</span><span class="s">Lacuna com evidência</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Passo 3</span><span class="v">Contrato</span><span class="s">Objetivo e testes</span></div><span class="arw">›</span>
+      <div class="node"><span class="k">Passo 4</span><span class="v">Gate</span><span class="s">Eval e regressão</span></div><span class="arw">›</span>
+      <div class="node strong"><span class="k">Passo 5</span><span class="v">Rollback</span><span class="s">Estado verde preservado</span></div>
+    </div>
+    <div class="grid3" style="margin-top:26px">
+      <div class="node"><span class="v"><a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a></span><span class="s">LSP e MCP em terminal</span></div>
+      <div class="node"><span class="v"><a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a></span><span class="s">Memória e skills</span></div>
+      <div class="node"><span class="v"><a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">SelfEvoPI</a></span><span class="s">Ciclo de evolução medido</span></div>
+    </div>
+  </div>
+  <p class="takeaway">A demonstração prova o ciclo completo, da lacuna com evidência ao rollback do estado verde.</p>
+  <template data-notes>
+    <p>Roteiro sugerido: abrir a CLI e mostrar a barra de estado; rodar /detect para revelar uma lacuna com evidência; abrir o contrato com objetivo, tipo, entradas, saídas, proibições e testes; executar o gate com evals determinísticos e checagem de regressão; forçar uma falha para mostrar o rollback ao último estado verde.</p>
+    <p>Comandos úteis em SelfEvoPI: /evo, /detect, /memory, /skills, /status, /context e /diff. A interface registra dezenas de comandos derivados de uma única tabela.</p>
+  <p>Nos modos da CLI, /ask nunca toca disco e /build escreve no workspace. Mostrar essa fronteira torna a demonstração mais convincente.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: documentações oficiais de <a href="https://opencode.ai/" target="_blank" rel="noopener">OpenCode</a>, <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">Hermes Agent</a> e <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">SelfEvoPI</a></span><span class="foot-r">26<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig13" data-block="Demonstração">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Síntese e trilha de estudos</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 13</span> Arquitetura em quatro camadas conectando modelos, protocolos, harness e orquestração</figcaption>
+      <div class="fig-card" data-zoom="assets/fig13.png"><img src="assets/fig13.png" alt="Arquitetura em quatro camadas conectando modelos, protocolos, harness e orquestração"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">Fundamentos duram mais que ferramentas; comece pelo harness e só depois escolha o orquestrador.</p>
+  <template data-notes>
+    <p>Etapa 1, fundamentos: compreender tokens, janela de contexto, prompts estruturados e a diferença entre modelos fechados, open weight e SLMs.</p>
+    <p>Etapa 2, uso assistido e regras: adotar um editor ou CLI como OpenCode ou Cursor e criar arquivos AGENTS.md claros para seus repositórios.</p>
+    <p>Etapa 3, extensibilidade e protocolos: conectar servidores MCP, criar skills reutilizáveis e configurar verificadores automáticos com testes e linters.</p>
+    <p>Etapa 4, orquestração e auto-evolução: coordenar múltiplos agentes em paralelo com Traycer, worktrees e arquiteturas de loop e autoaperfeiçoamento.</p>
+    <p>O mapa conceitual integrado original conecta modelos, protocolos, harness e orquestração em quatro camadas.</p>
+  <p>As quatro etapas da trilha espelham as camadas do mapa: fundamentos, regras, protocolos e orquestração. A ordem evita decorar ferramentas sem contexto.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: GrapeCity, Agent System Panorama; <a href="https://docs.cloud.google.com/architecture/agentic-ai-overview" target="_blank" rel="noopener">Google Cloud</a>; elaborado pelos autores (2026)</span><span class="foot-r">27<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="SelfEvoPI">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">SelfEvoPI v1: o harness como produto</h2></div>
+  <div class="content">
+    <div class="grid3">
+      <div class="panel"><h3>Problema</h3>
+        <div class="line"><span>Abordagem</span><b>Ajustar pesos</b></div>
+        <div class="line"><span>Ciclo</span><b>Caro e lento</b></div>
+        <div class="line"><span>Efeito</span><b>Muda o modelo</b></div>
+      </div>
+      <div class="panel strong"><h3>Tese v1</h3>
+        <div class="line"><span>Alvo</span><b>Ambiente de execução</b></div>
+        <div class="line"><span>Produto</span><b>Harness que se mede</b></div>
+        <div class="line"><span>Regra</span><b>Só promove sem regressão</b></div>
+      </div>
+      <div class="panel"><h3>V2 em construção</h3>
+        <div class="line"><span>Motor</span><b>Rust, sem JavaScript no produto</b></div>
+        <div class="line"><span>Estrutura</span><b>Backend e interfaces separadas</b></div>
+        <div class="line"><span>Superfícies</span><b>CLI, desktop e web futura</b></div>
+        <div class="line"><span>Acesso</span><b>Mais controle da máquina</b></div>
+        <div class="line"><span>Estado</span><b>Etapa 1 em implementação</b></div>
+      </div>
+    </div>
+    <div class="grid4" style="margin-top:18px">
+      <div class="node"><span class="v">CLI única</span><span class="s">Superfície do produto</span></div>
+      <div class="node"><span class="v">Motor externo</span><span class="s">Sem fork do agente</span></div>
+      <div class="node"><span class="v">Gate</span><span class="s">Regressão bloqueia promoção</span></div>
+      <div class="node"><span class="v">Zero dependência npm</span><span class="s">Node puro em Windows</span></div>
+    </div>
+  </div>
+  <p class="takeaway">O produto é o harness que mede o próprio trabalho e só promove o que passa no gate de regressão.</p>
+  <template data-notes>
+    <p>Definição: harness de agente de código leve, agnóstico, agêntico e auto-evolutivo. Ele não substitui o motor de conversa instalado na máquina; acrescenta orquestração, roteador de provedores, suíte de evals com gate de regressão, memória persistente, sandbox nativo do Windows e um núcleo que detecta lacunas, gera o artefato que as fecha e só promove o que não causa regressão.</p>
+    <p>A versão 1.0.0, de 18 de novembro de 2026, fechou o primeiro lançamento como produto: conversa por CLI, configurações, sessões e interface responsiva, sem dependências npm. A versão 0.5.0 já havia fechado o ciclo detectar, descrever, gerar, verificar, promover ou desfazer.</p>
+    <p>Contraste com a abordagem tradicional: em vez de ajustar pesos, o SelfEvoPI melhora prompts, regras, skills e configuração do ambiente. A tese é que eficiência e adaptabilidade valem mais que acúmulo de funcionalidades.</p>
+    <p>Números reportados no slide 45 do deck original: 1015 testes passando, 86/87 na linha de base de avaliação, partida a frio com mediana de 97 ms nesta máquina e 499 tokens de prompt. A documentação local do projeto registra valores diferentes em revisões posteriores, então esses números devem ser lidos como afirmação do deck original, não como medição refeita nesta revisão.</p>
+  <p>A hierarquia de artefatos vai de configuração existente a servidor de ferramentas. O SelfEvoPI prefere sempre o artefato mais leve que fecha a lacuna.</p>
+    <p>A v2 em construção troca o motor externo por motor próprio em Rust. O backend passa a ser a fonte única da sessão, ligada por contrato local ao app desktop, ao terminal de chat e, no futuro, à web. Rust compila para binário e roda mais perto do sistema, o que dá ao harness mais acesso e controle da máquina do usuário do que teria com JavaScript. A documentação local registra etapa 1 em implementação, cargo test e clippy como portões, e front-end em HTML e CSS sem runtime JavaScript.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">OLIVEIRA, K. R. SelfEvoPI, 2026</a>; SelfEvoPI-V2, README.md, PROJECT.md e docs/36 locais</span><span class="foot-r">28<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-figs="fig12" data-block="SelfEvoPI">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">SelfEvoPI v1: ciclo de auto-evolução</h2></div>
+  <div class="content">
+    <figure class="fig">
+      <figcaption class="fig-cap"><span class="fig-k">Figura 12</span> Ciclo de autoaperfeiçoamento contínuo em arquiteturas como SelfEvoPI e Hermes Agent</figcaption>
+      <div class="fig-card" data-zoom="assets/fig12.png"><img src="assets/fig12.png" alt="Ciclo de autoaperfeiçoamento contínuo em arquiteturas como SelfEvoPI e Hermes Agent"></div>
+      <div class="fig-src">Fonte: Elaborado pelos autores com base em SelfEvoPI (Oliveira, 2026) e Nous Research (2026).</div>
+    </figure>
+  </div>
+  <p class="takeaway">O agente propõe o artefato, o gate decide com evidência e o rollback protege o último estado verde.</p>
+  <template data-notes>
+    <p>Ciclo real do SelfEvoPI v1: detect, specify, generate, verify, gate, promote ou revert. Neste slide, os quatro rótulos pedidos pela oficina agrupam as etapas do ciclo: análise de falha reúne detect e specify; proposta de novo harness é generate; avaliação é verify e gate; seleção é promote ou revert.</p>
+    <p>O detector só aponta uma lacuna com evidência: falha repetida, ausência verificável ou fluxo fragilizado. Opinião não conta. O especificador transforma a lacuna em contrato com objetivo, tipo, entradas, saídas, proibições e testes.</p>
+    <p>O gerador produz o artefato mais leve que resolve, nesta ordem: configuração existente, habilidade, automação de linha de comando, extensão de interface, servidor de ferramentas. A sonda exercita o artefato como ele será chamado. O gate exige tarefa resolvida, zero regressão e delta de tokens aceitável. Se falha, o rollback devolve o projeto ao último estado verde.</p>
+    <p>Limite honesto: o Forge valida artefatos, mas não os instala automaticamente no motor em uso. Um servidor gerado precisa ser registrado na configuração local pelo usuário.</p>
+  <p>O detector só aceita evidência: falha repetida, ausência verificável ou fluxo fragilizado. Opinião não conta, e o checkpoint só avança com verificação verde.</p>
+    <p>A v2 mantém este ciclo, mas move o Forge para Rust e o gate para o backend, fora das interfaces. O app deixa de ser o dono do estado e passa a controlar sessões por eventos vindos do backend comum.</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">OLIVEIRA, K. R. SelfEvoPI, 2026</a>; docs/fase2 e PROJECT.md locais</span><span class="foot-r">29<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Demonstração">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Perguntas e contato</h2></div>
+  <div class="content">
+    <div class="thanks-big">Obrigado.</div>
+    <p class="thanks-sub">Leve um repositório seu e aplique uma camada de verificação nesta semana.</p>
+    <div class="contact">
+      Kelvin Rebelo de Oliveira · <a href="mailto:kelvinrebelosw@gmail.com" target="_blank" rel="noopener">kelvinrebelosw@gmail.com</a><br>
+      Luiz Guimarães Silva · <a href="mailto:luiznetto.0102@gmail.com" target="_blank" rel="noopener">luiznetto.0102@gmail.com</a><br>
+      Carlos Augusto dos Santos Barbosa · <a href="mailto:carlosaugustoprog@gmail.com" target="_blank" rel="noopener">carlosaugustoprog@gmail.com</a><br>
+      Deck original: <a href="https://kelvinoliveiracode.github.io/slide-temporario/" target="_blank" rel="noopener">kelvinoliveiracode.github.io/slide-temporario</a>
+    </div>
+  </div>
+  <template data-notes>
+    <p>Troca de experiências: quais desafios vocês enfrentam hoje ao integrar agentes de IA em pesquisas acadêmicas ou projetos de software?</p>
+    <p>Escolha de ferramentas: dúvidas sobre como selecionar modelos locais, configuradores de contexto ou protocolos MCP e A2A?</p>
+    <p>Aplicações na Amazônia: como adaptar soluções leves e open weight para cenários com conectividade limitada ou demandas regionais específicas?</p>
+  </template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: contato dos autores, VIII SIEPEX 2026</span><span class="foot-r">30<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Apêndice">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Apêndice 1 · Taxonomia completa de modelos</h2></div>
+  <div class="content">
+    <p class="tblcap">Classificação por entrada, saída e uso principal em sistemas.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Categoria</th><th>Entrada típica</th><th>Saída típica</th><th>Uso principal</th></tr></thead>
+      <tbody>
+        <tr><td>LLM grande porte</td><td>Texto e código extenso</td><td>Texto estruturado e código</td><td>Planejamento complexo, síntese e geração geral</td></tr>
+        <tr><td>SLM pequeno porte</td><td>Texto curto ou estruturado</td><td>Texto rápido ou JSON</td><td>Execução local, baixa latência e tarefas pontuais</td></tr>
+        <tr><td>Raciocínio</td><td>Problemas lógicos e código</td><td>Cadeia de pensamento e resposta</td><td>Matemática, depuração profunda e verificação</td></tr>
+        <tr><td>Multimodal</td><td>Texto, imagem, áudio e vídeo</td><td>Texto, ações ou áudio</td><td>Análise de interfaces, documentos visuais e voz</td></tr>
+        <tr><td>Embeddings</td><td>Texto, código ou imagem</td><td>Vetor numérico denso</td><td>Busca semântica, agrupamento e memória</td></tr>
+        <tr><td>Decisão e classificação</td><td>Dados tabulares ou texto</td><td>Rótulo, classe ou score</td><td>Triagem rápida, moderação e detecção de risco</td></tr>
+        <tr><td>Difusão</td><td>Texto ou imagem base</td><td>Imagem, vídeo ou áudio</td><td>Geração visual, prototipagem e mídia sintética</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <template data-notes><p>Tabela 1 do deck original, mantida integralmente para consulta durante a apresentação.</p></template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: Bommasani et al. (2022); documentações técnicas (2026)</span><span class="foot-r">31<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Apêndice">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Apêndice 2 · LLM, SLM e modelos abertos</h2></div>
+  <div class="content">
+    <p class="tblcap">Comparativo técnico e trade-offs operacionais.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Critério</th><th>LLM</th><th>SLM</th></tr></thead>
+      <tbody>
+        <tr><td>Escala de parâmetros</td><td>Dezenas a centenas de bilhões</td><td>De 1 bilhão a cerca de 14 bilhões</td></tr>
+        <tr><td>Infraestrutura</td><td>Clusters de GPUs em nuvem</td><td>Notebooks, estações ou borda</td></tr>
+        <tr><td>Latência por resposta</td><td>Moderada a alta, segundos</td><td>Muito baixa, milissegundos</td></tr>
+        <tr><td>Custo por milhão de tokens</td><td>Mais elevado, proporcional ao porte</td><td>Reduzido ou zero em hardware próprio</td></tr>
+        <tr><td>Amplitude de conhecimento</td><td>Enciclopédica e generalista</td><td>Focada em domínio ou instruções</td></tr>
+        <tr><td>Papel em agentes</td><td>Orquestrador e planejador central</td><td>Subagents rápidos, triagem e extração</td></tr>
+      </tbody>
+    </table></div>
+    <div class="tblwrap" style="margin-top:12px"><table>
+      <thead><tr><th>Dimensão</th><th>Fechados (API)</th><th>Open weight (auto-hospedados)</th></tr></thead>
+      <tbody>
+        <tr><td>Qualidade de fronteira</td><td>Liderança frequente em raciocínio complexo</td><td>Muito próxima nos líderes recentes</td></tr>
+        <tr><td>Modelo de custo</td><td>Pagamento por token, OPEX</td><td>GPU ou servidor dedicado, CAPEX</td></tr>
+        <tr><td>Privacidade de dados</td><td>Depende do provedor</td><td>Controle em rede local ou nuvem privada</td></tr>
+        <tr><td>Latência e disponibilidade</td><td>Sujeita à rede e limites de taxa</td><td>Previsível, operável offline</td></tr>
+        <tr><td>Customização</td><td>Restrita a prompts, ferramentas e APIs</td><td>Ajuste fino, quantização e poda</td></tr>
+        <tr><td>Dependência de fornecedor</td><td>Alta, risco de versão e preço</td><td>Baixa, pesos sob controle da equipe</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <template data-notes><p>Tabelas 2 e 3 do deck original, mantidas para consulta. O critério open weight não implica open source pleno.</p></template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: Belcak et al. (2025); relatórios técnicos de implantação (2026)</span><span class="foot-r">32<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Apêndice">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Apêndice 3 · Componentes do harness</h2></div>
+  <div class="content">
+    <p class="tblcap">Módulos internos de controle, segurança e eficiência.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Componente</th><th>Função</th><th>Risco tratado</th></tr></thead>
+      <tbody>
+        <tr><td>Cliente de chat</td><td>Recebe e apresenta a conversa</td><td>Perda da intenção do usuário</td></tr>
+        <tr><td>Pipeline de chamadas</td><td>Ordena etapas e chamadas ao modelo</td><td>Execução fora de ordem</td></tr>
+        <tr><td>Ferramentas</td><td>Leitura, escrita, rede e MCP</td><td>Ação sem controle</td></tr>
+        <tr><td>Memória</td><td>Sessão, projeto e estado persistido</td><td>Contexto volátil e poluído</td></tr>
+        <tr><td>Middleware</td><td>Aprovação e observabilidade</td><td>Efeito sem auditoria</td></tr>
+        <tr><td>Sandbox</td><td>Isolamento e ambiente mínimo</td><td>Vazamento de segredos e escalada</td></tr>
+        <tr><td>UX de aplicação</td><td>Status, diff e revisão humana</td><td>Mudança invisível</td></tr>
+        <tr><td>Gate e rollback</td><td>Verifica, promove ou reverte</td><td>Regressão no estado verde</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <template data-notes><p>Figura 7 e conteúdo do slide 25 do deck original, reorganizados em tabela para consulta rápida.</p></template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/" target="_blank" rel="noopener">Microsoft Learn</a>; <a href="https://docs.ag2.ai/" target="_blank" rel="noopener">AG2 Docs</a></span><span class="foot-r">33<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Apêndice">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Apêndice 4 · Protocolos e extensibilidade</h2></div>
+  <div class="content">
+    <p class="tblcap">Mecanismos locais e protocolos abertos.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Mecanismo</th><th>Natureza</th><th>Função principal</th></tr></thead>
+      <tbody>
+        <tr><td>AGENTS.md / CLAUDE.md</td><td>Arquivo declarativo na raiz</td><td>Convenções, build, testes e arquitetura</td></tr>
+        <tr><td>Skills</td><td>Pacotes de instrução e scripts</td><td>Procedimentos especializados sob demanda</td></tr>
+        <tr><td>Plugins</td><td>Extensões empacotadas</td><td>Novas capacidades e integrações</td></tr>
+        <tr><td>Comandos customizados</td><td>Atalhos parametrizados</td><td>Fluxos recorrentes com argumentos padrão</td></tr>
+        <tr><td>Hooks</td><td>Gatilhos determinísticos</td><td>Validação, segurança e bloqueio</td></tr>
+        <tr><td>MCP</td><td>Protocolo de ferramentas</td><td>Conectar agente a dados e ferramentas</td></tr>
+        <tr><td>A2A</td><td>Protocolo entre agentes</td><td>Comunicação e colaboração entre agentes</td></tr>
+        <tr><td>AG UI</td><td>Protocolo de interface</td><td>Eventos entre agente e aplicação</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <template data-notes><p>Tabela 5 e figura 8 do deck original, consolidadas. A pilha vai de MCP na base a AG UI no topo, com A2A no meio.</p></template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: <a href="https://agents.md/" target="_blank" rel="noopener">AGENTS.md</a>; <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">MCP</a>; <a href="https://a2a-protocol.org/latest/" target="_blank" rel="noopener">A2A</a>; <a href="https://docs.ag-ui.com/" target="_blank" rel="noopener">AG UI</a></span><span class="foot-r">34<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Apêndice">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Apêndice 5 · Comparativo completo de ferramentas</h2></div>
+  <div class="content">
+    <p class="tblcap">Harness e agentes de desenvolvimento citados na oficina.</p>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Ferramenta</th><th>Interface</th><th>Modelos</th><th>Diferencial</th></tr></thead>
+      <tbody>
+        <tr><td>OpenCode</td><td>Terminal, TUI e CLI</td><td>Multi-provedor aberto</td><td>LSP, MCP e auto compactação</td></tr>
+        <tr><td>Hermes Agent</td><td>Terminal, desktop e bots</td><td>Multi-provedor aberto</td><td>Memória persistente e skills automáticas</td></tr>
+        <tr><td>Pi</td><td>CLI minimalista</td><td>Multi-provedor aberto</td><td>Arquitetura enxuta e baixo overhead</td></tr>
+        <tr><td>Claude Code</td><td>Terminal e IDE</td><td>Família Claude</td><td>Subagents, hooks e MCP</td></tr>
+        <tr><td>Codex</td><td>Terminal, IDE e nuvem</td><td>Família GPT</td><td>Execução paralela em sandboxes</td></tr>
+        <tr><td>Cursor</td><td>IDE completa</td><td>Multi-provedor</td><td>Edição visual e agentes integrados</td></tr>
+        <tr><td>Kimi Code, MiniMax, DeepSeek</td><td>CLI e APIs dedicadas</td><td>Próprios e abertos</td><td>Custo benefício em código e raciocínio</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <template data-notes><p>Tabela 6 do deck original, mantida sem cortes.</p></template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: documentações oficiais dos projetos (2026)</span><span class="foot-r">35<span class="tot">/36</span></span></div>
+</section>
+
+<section class="slide" data-block="Apêndice">
+  <div class="top"><img class="logo logo-ifpa" src="assets/logo_ifpa.jpg" alt="IFPA"><img class="logo logo-siepex" src="assets/logo_siepex.jpg" alt="VIII SIEPEX"></div>
+  <div class="head"><h2 class="title">Apêndice 6 · Referências completas</h2></div>
+  <div class="content">
+    <div class="refs">
+      <p>ANTHROPIC. Model Context Protocol. <a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">modelcontextprotocol.io</a>.</p>
+      <p>ARTIFICIAL ANALYSIS. LLM Leaderboard. <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">artificialanalysis.ai/leaderboards/models</a>. Consulta em novembro de 2026.</p>
+      <p>A2A PROTOCOL. Documentação oficial. <a href="https://a2a-protocol.org/latest/" target="_blank" rel="noopener">a2a-protocol.org</a>.</p>
+      <p>AG UI. Agent User Interaction Protocol. <a href="https://docs.ag-ui.com/" target="_blank" rel="noopener">docs.ag-ui.com</a>.</p>
+      <p>AG2. Documentação oficial. <a href="https://docs.ag2.ai/" target="_blank" rel="noopener">docs.ag2.ai</a>.</p>
+      <p>BELCAK, P. et al. Small Language Models are the Future of Agentic AI. NVIDIA Research, 2025.</p>
+      <p>BOMMASANI, R. et al. On the Opportunities and Risks of Foundation Models. Stanford CRFM, 2022.</p>
+      <p>CLAUDE CODE. Documentação oficial. <a href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">code.claude.com/docs/en/overview</a>.</p>
+      <p>GOOGLE CLOUD. Agentic AI architecture guides. <a href="https://docs.cloud.google.com/architecture/agentic-ai-overview" target="_blank" rel="noopener">docs.cloud.google.com/architecture/agentic-ai-overview</a>.</p>
+      <p>GRAPE CITY. Agent System Panorama. Referência sem URL verificada na revisão.</p>
+      <p>HARNESS.IO. The Agent Loop Is the New OS. <a href="https://www.harness.io/blog/agent-loop-new-os" target="_blank" rel="noopener">harness.io/blog/agent-loop-new-os</a>.</p>
+      <p>HERMES AGENT. Repositório oficial. <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">github.com/NousResearch/hermes-agent</a>.</p>
+      <p>LINUX FOUNDATION. AGENTS.md and A2A Open Standards. <a href="https://agents.md/" target="_blank" rel="noopener">agents.md</a>.</p>
+      <p>MICROSOFT LEARN. AI Agents for Beginners. <a href="https://learn.microsoft.com/en-us/shows/ai-agents-for-beginners/" target="_blank" rel="noopener">learn.microsoft.com</a>.</p>
+      <p>NOUS RESEARCH. Hermes Agent, 2026. <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener">github.com/NousResearch/hermes-agent</a>.</p>
+      <p>OPENCODE. Documentação oficial. <a href="https://opencode.ai/" target="_blank" rel="noopener">opencode.ai</a>.</p>
+      <p>OLIVEIRA, K. R. SelfEvoPI: Arquitetura de Harness Auto Evolutivo para Agentes de Engenharia de Software, 2026. <a href="https://github.com/KelvinOliveiraCode/SelfEvoPI" target="_blank" rel="noopener">github.com/KelvinOliveiraCode/SelfEvoPI</a>.</p>
+      <p>PI CODING AGENT. Repositório oficial. <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">github.com/earendil-works/pi</a>.</p>
+      <p>RUSSELL, S.; NORVIG, P. Artificial Intelligence: A Modern Approach. 4. ed. Pearson, 2021.</p>
+      <p>TRAYCER AI. Orchestration App for Coding Agents. <a href="https://github.com/traycerai/traycer" target="_blank" rel="noopener">github.com/traycerai/traycer</a>.</p>
+      <p>UC BERKELEY / ARENA. HarnessTax, 2026. Referência sem URL verificada na revisão.</p>
+      <p>WANG, L. et al. A Survey on Large Language Model based Autonomous Agents. Frontiers of Computer Science, 18(6), 2024.</p>
+      <p>WENG, L. LLM Powered Autonomous Agents. Lil'Log, 2023.</p>
+    </div>
+  </div>
+  <template data-notes><p>Lista completa de fontes. Duas referências pedidas, Grape City e HarnessTax, não tinham URL pública verificável no momento da revisão e aparecem apenas em texto.</p></template>
+  <div class="foot"><span class="foot-l">VIII SIEPEX do IFPA Campus Ananindeua · 23 a 27 de novembro de 2026</span><span class="src">Fonte: referências reunidas pelos autores, 2026</span><span class="foot-r">36<span class="tot">/36</span></span></div>
+</section>
+
 </div>
 <div id="nav">
-  <button class="navbtn" id="prev" aria-label="Anterior">&#8249;</button>
-  <span id="counter">1 / 46</span>
-  <button class="navbtn" id="next" aria-label="Próximo">&#8250;</button>
+  <button class="navbtn" id="prev" aria-label="Slide anterior">&#8249;</button>
+  <span id="counter">1 / 36</span>
+  <button class="navbtn" id="next" aria-label="Próximo slide">&#8250;</button>
+  <button class="navbtn" id="notesBtn" aria-label="Alternar notas do apresentador">N</button>
 </div>
+<div id="notes"></div>
 <div id="grid"></div>
-<div id="lb"><img alt=""></div>
+<div id="lightbox" role="dialog" aria-label="Figuras originais" aria-modal="true">
+  <div class="lbbar">
+    <button id="lbPrev" aria-label="Figura anterior">‹</button>
+    <span id="lbCount"></span>
+    <button id="lbNext" aria-label="Próxima figura">›</button>
+    <button id="lbClose">Fechar</button>
+  </div>
+  <img id="lbImg" alt="">
+  <div class="lbcap" id="lbCap"></div>
+  <div class="lbsrc" id="lbSrc"></div>
+</div>
 <script>
 (function(){
   var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
@@ -1116,67 +1107,134 @@ tbody td:first-child{font-weight:700; color:var(--g800); width:23%;}
   var prog = document.getElementById('progress');
   var counter = document.getElementById('counter');
   var grid = document.getElementById('grid');
-  var lb = document.getElementById('lb');
+  var notes = document.getElementById('notes');
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var lbSrc = document.getElementById('lbSrc');
+  var lbCount = document.getElementById('lbCount');
+  var FIG = {
+    fig1:{img:'assets/fig1.png', cap:'Camadas conceituais da Inteligência Artificial até os Agentes Autônomos', src:'Fonte: Russell e Norvig (2021); Wang et al. (2024)'},
+    fig2:{img:'assets/fig2.png', cap:'Critérios de seleção entre modelos fechados, open weight e SLMs conforme o cenário', src:'Fonte: elaborado pelos autores (2026)'},
+    fig3:{img:'assets/fig3.png', cap:'Pontuação composta dos principais modelos no Artificial Analysis Intelligence Index, novembro de 2026', src:'Fonte: Artificial Analysis LLM Leaderboard'},
+    fig4:{img:'assets/fig4.png', cap:'Ciclo operacional contínuo de um agente de inteligência artificial', src:'Fonte: Wang et al. (2024); Yao et al. (2023)'},
+    fig5:{img:'assets/fig5.png', cap:'Comparação estrutural entre chatbot simples, assistente com ferramentas e agente autônomo', src:'Fonte: elaborado pelos autores (2026)'},
+    fig6:{img:'assets/fig6.png', cap:'Componentes estruturais que orbitam o modelo base dentro de um agente', src:'Fonte: Weng (2023)'},
+    fig7:{img:'assets/fig7.png', cap:'Módulos internos responsáveis pelo controle, segurança e eficiência de um harness', src:'Fonte: elaborado pelos autores (2026)'},
+    fig8:{img:'assets/fig8.png', cap:'Interoperabilidade entre agente, ferramentas externas, outros agentes e interface', src:'Fonte: especificações MCP, A2A e AG UI (2026)'},
+    fig9:{img:'assets/fig9.png', cap:'Execução paralela e isolada de múltiplos agentes utilizando Git Worktrees', src:'Fonte: elaborado pelos autores (2026)'},
+    fig10:{img:'assets/fig10.png', cap:'Modelagem de fluxo de agentes como grafo direcionado com transições condicionais', src:'Fonte: elaborado pelos autores (2026)'},
+    fig11:{img:'assets/fig11.png', cap:'Ciclo iterativo Plan, Act, Verify e Iterate acoplado a verificadores determinísticos', src:'Fonte: elaborado pelos autores (2026)'},
+    fig12:{img:'assets/fig12.png', cap:'Ciclo de autoaperfeiçoamento contínuo em arquiteturas como SelfEvoPI e Hermes Agent', src:'Fonte: Oliveira (2026); Nous Research (2026)'},
+    fig13:{img:'assets/fig13.png', cap:'Arquitetura em quatro camadas conectando modelos, protocolos, harness e orquestração', src:'Fonte: elaborado pelos autores (2026)'}
+  };
+  var lbList = [], lbIndex = 0;
+  function renderLb(){
+    var item = FIG[lbList[lbIndex]];
+    if(!item) return;
+    lbImg.src = item.img;
+    lbImg.alt = item.cap;
+    lbCap.textContent = item.cap;
+    lbSrc.textContent = item.src;
+    lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+  }
+  function openLb(slide){
+    lbList = (slide.dataset.figs || '').split(',').filter(function(k){ return !!FIG[k]; });
+    if(!lbList.length) return;
+    lbIndex = 0;
+    renderLb();
+    lb.classList.add('open');
+  }
+  function closeLb(){ lb.classList.remove('open'); }
+  function stepLb(delta){ lbIndex = (lbIndex + delta + lbList.length) % lbList.length; renderLb(); }
+  slides.forEach(function(slide){
+    if(!slide.dataset.figs) return;
+    var btn = document.createElement('button');
+    btn.className = 'figbtn';
+    btn.type = 'button';
+    btn.textContent = 'Figura original';
+    btn.setAttribute('aria-label', 'Abrir figura original');
+    btn.addEventListener('click', function(e){ e.stopPropagation(); openLb(slide); });
+    slide.querySelector('.top').appendChild(btn);
+  });
+  document.querySelectorAll('.fig-card[data-zoom]').forEach(function(card){
+    var owner = card.closest('.slide');
+    card.addEventListener('click', function(){ openLb(owner); });
+  });
+  document.getElementById('lbPrev').addEventListener('click', function(){ stepLb(-1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ stepLb(1); });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
   function fit(){ var s=Math.min(window.innerWidth/1280, window.innerHeight/720); stage.style.transform='translate(-50%,-50%) scale('+s+')'; }
+  function noteHtml(slide){
+    var t = slide.querySelector('template[data-notes]');
+    return t ? t.innerHTML : '<p>Sem notas para este slide.</p>';
+  }
   function show(k){
     i=Math.max(0, Math.min(n-1, k));
     slides.forEach(function(el,idx){ el.classList.toggle('active', idx===i); });
     prog.style.width=((i+1)/n*100)+'%';
     if(counter) counter.textContent=(i+1)+' / '+n;
+    if(notes.classList.contains('open')) notes.innerHTML='<h4>Notas do apresentador</h4>'+noteHtml(slides[i]);
     try{ history.replaceState(null,'','#'+(i+1)); }catch(e){}
   }
   function next(){ show(i+1); } function prev(){ show(i-1); }
-  // build grid grouped by block
   function buildGrid(){
     if(!grid) return;
-    var groups = {}; var order = [];
+    var groups={}, order=[];
     slides.forEach(function(s,idx){
-      var b = s.dataset.block || 'Slides';
-      if(!groups[b]){ groups[b]=[]; order.push(b); }
+      var b=s.dataset.block||'Slides';
+      if(!groups[b]){groups[b]=[];order.push(b);}
       groups[b].push(idx);
     });
-    var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+
+    var html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+
       '<h3 style="margin:0">Índice de slides</h3>'+
       '<span style="color:#7f978c;font-family:var(--sans);font-size:13px">clique para ir · G ou Esc para fechar</span></div>';
     order.forEach(function(b){
-      html += '<h3>'+b+'</h3><div class="ggroup">';
+      html+='<h3>'+b+'</h3><div class="ggroup">';
       groups[b].forEach(function(idx){
-        var t = (slides[idx].querySelector('.title')||{}).innerText || (slides[idx].querySelector('.cover-title')||{}).innerText || '';
-        t = t.replace(/\s+/g,' ').trim();
-        html += '<div class="gtile" data-go="'+idx+'"><span class="gn">'+String(idx+1).padStart(2,'0')+'</span><span class="gt">'+t+'</span></div>';
+        var t=(slides[idx].querySelector('.title')||{}).innerText||(slides[idx].querySelector('.cover-title')||{}).innerText||'';
+        t=t.replace(/\s+/g,' ').trim();
+        html+='<div class="gtile" data-go="'+idx+'"><span class="gn">'+String(idx+1).padStart(2,'0')+'</span><span class="gt">'+t+'</span></div>';
       });
-      html += '</div>';
+      html+='</div>';
     });
-    grid.innerHTML = html;
-    grid.querySelectorAll('.gtile').forEach(function(g){ g.addEventListener('click', function(){ show(parseInt(this.dataset.go,10)); closeGrid(); }); });
+    grid.innerHTML=html;
+    grid.querySelectorAll('.gtile').forEach(function(g){g.addEventListener('click',function(){show(parseInt(this.dataset.go,10));closeGrid();});});
   }
-  function openGrid(){ buildGrid(); grid.classList.add('open'); }
-  function closeGrid(){ grid.classList.remove('open'); }
-  document.addEventListener('keydown', function(e){
-    if(e.key==='g'||e.key==='G'){ e.preventDefault(); grid.classList.contains('open')?closeGrid():openGrid(); return; }
-    if(e.key==='Escape'){ closeGrid(); if(lb) lb.classList.remove('open'); return; }
-    if(grid.classList.contains('open')) return;
-    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){ e.preventDefault(); next(); }
-    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){ e.preventDefault(); prev(); }
-    else if(e.key==='Home'){ e.preventDefault(); show(0); }
-    else if(e.key==='End'){ e.preventDefault(); show(n-1); }
-    else if(e.key==='PageDown'){ e.preventDefault(); next(); }
-    else if(e.key==='PageUp'){ e.preventDefault(); prev(); }
-    else if(e.key==='f'||e.key==='F'){ if(!document.fullscreenElement){ document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen(); } else { document.exitFullscreen&&document.exitFullscreen(); } }
+  function openGrid(){buildGrid();grid.classList.add('open');}
+  function closeGrid(){grid.classList.remove('open');}
+  function toggleNotes(){notes.classList.toggle('open');if(notes.classList.contains('open'))notes.innerHTML='<h4>Notas do apresentador</h4>'+noteHtml(slides[i]);}
+  document.addEventListener('keydown',function(e){
+    if(lb.classList.contains('open')){
+      if(e.key==='Escape'){e.preventDefault();closeLb();}
+      else if(e.key==='ArrowRight'){e.preventDefault();stepLb(1);}
+      else if(e.key==='ArrowLeft'){e.preventDefault();stepLb(-1);}
+      return;
+    }
+    if(e.key==='g'||e.key==='G'){e.preventDefault();grid.classList.contains('open')?closeGrid():openGrid();return;}
+    if(e.key==='n'||e.key==='N'){e.preventDefault();toggleNotes();return;}
+    if(e.key==='Escape'){closeGrid();notes.classList.remove('open');return;}
+    if(grid.classList.contains('open'))return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();next();}
+    else if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();prev();}
+    else if(e.key==='Home'){e.preventDefault();show(0);}
+    else if(e.key==='End'){e.preventDefault();show(n-1);}
+    else if(e.key==='PageDown'){e.preventDefault();next();}
+    else if(e.key==='PageUp'){e.preventDefault();prev();}
+    else if(e.key==='f'||e.key==='F'){if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}else{document.exitFullscreen&&document.exitFullscreen();}}
   });
-  document.getElementById('next').addEventListener('click', next);
-  document.getElementById('prev').addEventListener('click', prev);
-  // lightbox zoom on figures
-  document.querySelectorAll('.fig-card[data-zoom]').forEach(function(c){
-    c.addEventListener('click', function(){ if(!lb) return; lb.querySelector('img').src=this.dataset.zoom; lb.classList.add('open'); });
-  });
-  if(lb){ lb.addEventListener('click', function(){ lb.classList.remove('open'); }); }
+  document.getElementById('next').addEventListener('click',next);
+  document.getElementById('prev').addEventListener('click',prev);
+  document.getElementById('notesBtn').addEventListener('click',toggleNotes);
   var startX=null;
-  stage.addEventListener('touchstart', function(e){ startX=e.touches[0].clientX; }, {passive:true});
-  stage.addEventListener('touchend', function(e){ if(startX===null)return; var dx=e.changedTouches[0].clientX-startX; if(Math.abs(dx)>45){ dx<0?next():prev(); } startX=null; }, {passive:true});
-  window.addEventListener('resize', fit);
-  fit(); show(0);
-  window.__deck = {show:show, count:n};
+  stage.addEventListener('touchstart',function(e){startX=e.touches[0].clientX;},{passive:true});
+  stage.addEventListener('touchend',function(e){if(startX===null)return;var dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45){dx<0?next():prev();}startX=null;},{passive:true});
+  window.addEventListener('resize',fit);
+  fit();
+  var hash=parseInt((location.hash||'').replace('#',''),10);
+  show(isNaN(hash)?0:hash-1);
+  window.__deck={show:show,count:n};
 })();
 </script>
 </body>
